@@ -184,6 +184,10 @@ m > 3D, so none contradicts TCA₂.
    Q: setting a variable to 1 keeps an instance with the same degree
    bounds, so a violation would give one at m = 3D + 1 = 19, and all
    splits a + b = 19 (2^27 candidates each) were checked.
+ * Three-block symmetric cubics: TCA₂ holds for every cubic Q that is
+   symmetric within each of three blocks of variables (all block sizes):
+   all 14 splits of m = 10 were checked (2^19 candidates each; the same
+   program finds 78,158 solutions in the tight case m = 9).
  * Cubics invariant under the collineation groups of PG(2,2), AG(2,3),
    PG(3,2), AG(3,3) and PG(4,2) (m = 7 … 31): no violation.
 
@@ -191,7 +195,7 @@ m > 3D, so none contradicts TCA₂.
 6. OPEN QUESTIONS
 
  * TCA₂: is s(D, 2D) ≤ 3D for every D? (True for D ≤ 2, symmetric
-   D ≤ 26, two-block D ≤ 6. It would give a linear weak
+   D ≤ 26, two-block D ≤ 6, three-block D = 3. It would give a linear weak
    MOD_6-degree lower bound for majority.)
  * Is s(D, E) ≤ K·(D + E) for an absolute constant K? (Same consequence,
    with n/(6K).)
