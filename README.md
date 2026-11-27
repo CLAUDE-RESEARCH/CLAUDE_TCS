@@ -48,8 +48,9 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
   q|_{x_i=0} (which equals h|_{x_i=0}) has deg_F2 ≤ D and deg_F3 ≤ E and depends on at least m − max(D, E) variables
   (`TCAFacet.facet_reduction`). With the bound deg_F3(f) ≥ n/(deg_F2(f)·4^{deg_F2(f)}) of Gopalan, Lovett and Shpilka for
   functions depending on all n variables, this gives s(D, E) ≤ max(D, E) + D·E·min(4^D, 2·9^E), so s(D, E) = Θ(D) for each
-  fixed E. For symmetric Q, s(D, E) ≤ 2D + 3E − 2 by periodicity (Fine–Wilf). For E = 2D all general bounds are exponential
-  in D.
+  fixed E. For symmetric Q, s(D, E) ≤ D + 3^t − 1 ≤ D + 3E − 1 with 3^t the least power of 3 above E (the
+  derivative keeps the F3-period), so the additive bound holds for symmetric Q when E = 3^t − 1; for h a function of k affine
+  F3-forms, s ≤ D + 2k. For E = 2D all general bounds are exponential in D.
 * **Evidence for TCA₂:** it holds for D ≤ 2, for all symmetric Q with D ≤ 30 (complete scans), for all Q
   symmetric within each of two blocks of variables with D ≤ 6, and for all cubics symmetric within three blocks (all block
   sizes).

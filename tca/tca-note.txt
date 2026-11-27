@@ -292,17 +292,40 @@ use more than the degrees of a single facet: for instance that every
 variable is relevant to all but fewer than d facets, or how the facets
 fit together.
 
-Symmetric splittings. If q is symmetric, so is h, and both are functions
-of the weight; let w = (q(0), …, q(m − 1)) = (h(0), …, h(m − 1)). By
-Lucas' theorem q(k) depends only on k mod 2^s, where 2^s is the least
-power of 2 above D, and h(k) only on k mod 3^t, where 3^t is the least
-power of 3 above E. If m ≥ 2^s + 3^t − 1, the theorem of Fine and Wilf
-gives w period 1, and then q(m) = w_{m−2^s} = w_{m−3^t} = h(m), a
-contradiction. So for symmetric q, m ≤ 2^s + 3^t − 2 ≤ 2D + 3E − 2 when
-D, E ≥ 1: the constant-factor form holds with K = 3. (Li and Sun prove
-the related bound p·deg_p(f) + q·deg_q(f) > n for nonconstant symmetric
-f; see Sun et al. for sharper bounds of this kind. The exact computations
-of Section 4 are much sharper still: at most 3D for E = 2D and D ≤ 30.)
+Derivative-closed classes. The induction behind Theorem E only needs
+the F_3-degree to stay small along D derivative steps. So if h lies in a
+class of Boolean functions that is closed under h ↦ h(x) ⊕ h(x ⊕ e_j)
+(a function no longer depending on x_j) and all of whose members have
+F_3-degree ≤ μ, then m ≤ D + μ. Two cases:
+
+ * Affine forms. If h(x) = φ(L_1(x), …, L_k(x)) with L_i affine forms
+   over F_3 and φ: F_3^k → {0, 1}, the derivative is again a function of
+   the same forms (with x_j = 0), of degree ≤ 2k; so m ≤ D + 2k.
+ * Symmetric splittings. A symmetric function has F_3-degree < 3^t iff
+   its value depends only on the weight mod 3^t (Lucas). The derivative
+   of a symmetric splitting is symmetric, q′(k) = q(k) ⊕ q(k + 1) and
+   h′(k) = h(k) ⊕ h(k + 1), and h′ keeps the period 3^t of h. With 3^t
+   the least power of 3 above E this gives, for symmetric q,
+
+      m ≤ D + 3^t − 1 ≤ D + 3E − 1   (E ≥ 1).
+
+   So the additive bound holds for symmetric q whenever E = 3^t − 1
+   (the counterpart of the Proposition of Section 4 for D = 2^s − 1),
+   and TCA₂ holds for symmetric q when 2D = 3^t − 1 (D = 1, 4, 13, 40,
+   …; the scans find m = 3D for D = 1, 4, 13). This is sharper than the
+   bound 2^s + 3^t − 2 that the theorem of Fine and Wilf gives for the
+   two periods. Li and Sun prove the related bound
+   p·deg_p(f) + q·deg_q(f) > n for nonconstant symmetric f; see Sun et
+   al. for sharper bounds of this kind.
+
+In general one step can double the F_3-degree: h′ = h_0 + h_1 + h_0·h_1
+over F_3, where h_0, h_1 are h with x_j = 0, 1. For h = [Q ≡ 0] with Q a
+quadratic form over F_3, the derivatives are functions of Q and of
+linear forms, so the degree grows by at most 2 per step. A bound
+2^{o(D)} for s(D, 2D), for instance a derivative-closed class of
+degree poly(D) containing the h of every splitting, would already give
+a superlogarithmic weak MOD_6-degree lower bound for majority. I know of
+no such bound for any explicit function.
 
 
 7. OPEN QUESTIONS
