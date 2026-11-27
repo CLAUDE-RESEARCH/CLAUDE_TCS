@@ -14,7 +14,7 @@ satisfied AND gates lies, modulo 6, in its acceptance set. Write `P₂, P₃` fo
 * `ThresholdXor.threshold_and_split`: restricting to a `(W+1)`-set `S` turns the threshold into the conjunction of `S`.
 * `ThresholdXor.TCA2`: the two-characteristic AND statement at `E = 2D` (an XOR splitting of `AND_S` into parts of `F₂`-degree
   `≤ D` and `F₃`-degree `≤ 2D` forces `|S| ≤ 3D`), stated as a hypothesis. It is open (true for `D ≤ 2` on paper and for
-  symmetric functions with `D ≤ 26` by computer). The general additive form `|S| ≤ D + E` is false.
+  symmetric functions with `D ≤ 28` by computer). The general additive form `|S| ≤ D + E` is false.
 * `ThresholdXor.threshold_lb_of_TCA2`: under `TCA2`, no `MOD_6 ∘ AND_D` circuit computes `T ↦ (W < |T|)` when `3D ≤ W` and
   `W + 2D + 1 ≤ n`. With `n = 2W + 1` this says that majority needs fan-in (degree) at least `(n + 1)/6`.
 * `ThresholdXor.TCAc`, `ThresholdXor.threshold_lb_of_TCAc`: the same with a multiplicative constant `K` (`|S| ≤ K (D + E)`).
@@ -224,7 +224,7 @@ theorem threshold_and_split (C : ModAnd n 6) {D W : ℕ} (hD : ∀ g ∈ C.gates
 
 /-- **The two-characteristic AND statement at `E = 2D`** (open). An XOR splitting of the conjunction of `S` into a Boolean
 function of `F₂`-degree `≤ D` and one of `F₃`-degree `≤ 2D` forces `|S| ≤ 3D`. It holds for `D ≤ 2` (paper proof) and, by
-computer, for symmetric functions with `D ≤ 26`. The general additive form `|S| ≤ D + E` is false: the symmetric function
+computer, for symmetric functions with `D ≤ 28`. The general additive form `|S| ≤ D + E` is false: the symmetric function
 `⊕_{i ∈ {2,3,4,6,7,9,11,12}} e_i` on 54 variables has `F₂`-degree 12 while its XOR with `AND_54` has `F₃`-degree 41. -/
 def TCA2 : Prop :=
   ∀ (m D : ℕ) (S : Finset (Fin m)) (q h : Finset (Fin m) → Bool),

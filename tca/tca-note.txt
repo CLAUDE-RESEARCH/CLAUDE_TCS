@@ -162,7 +162,7 @@ mod P; scripts tca/scripts/symrec*.c, symE2D.c):
    D = 1, 3, 4, 5, 7, 13. Setting a variable to 1 keeps an instance with
    the same degree bounds, so TCA₂ fails for symmetric Q iff it fails at
    m = 3D + 1; checking that case (script symTCA2.c) extends TCA₂ for
-   symmetric Q to every D ≤ 26.
+   symmetric Q to every D ≤ 28.
 All counterexamples found have E > D (E = 41 for D = 12; E ≥ 22 for
 D ≥ 17). Some have E ≤ 2D (D = 17, E = 24, m = 43), but none has
 m > 3D, so none contradicts TCA₂.
@@ -195,7 +195,7 @@ m > 3D, so none contradicts TCA₂.
 6. OPEN QUESTIONS
 
  * TCA₂: is s(D, 2D) ≤ 3D for every D? (True for D ≤ 2, symmetric
-   D ≤ 26, two-block D ≤ 6, three-block D = 3. It would give a linear weak
+   D ≤ 28, two-block D ≤ 6, three-block D = 3. It would give a linear weak
    MOD_6-degree lower bound for majority.)
  * Is s(D, E) ≤ K·(D + E) for an absolute constant K? (Same consequence,
    with n/(6K).)
