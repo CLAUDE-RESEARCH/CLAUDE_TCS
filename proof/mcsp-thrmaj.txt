@@ -45,7 +45,10 @@ TR21-010) showed that MKTP has no THR∘MAJ circuits of size
 2^(n^(o(1))) (their Corollary 42) and remarked that it was unknown
 whether MCSP has polynomial-size THR∘MAJ circuits. I found no later
 answer. The theorem answers this question in the negative, already for
-one slice of MCSP near the maximum circuit size. Other known
+one slice of MCSP near the maximum circuit size, for circuit size
+measured as the number of gates over any basis containing AND, OR and
+NOT, negations counted (other size measures need the proof to be
+rerun). Other known
 threshold-circuit lower bounds for MCSP (Hatami, Hoza, Tal and Tell
 2021) are slightly superlinear bounds for every constant depth, a
 different regime.
@@ -86,8 +89,10 @@ with s′ gates and no repeated function form a set G of s′ functions.
 For each of the s′! orderings of G there is a description (an operation
 and two operands per gate), and the description determines G. So there
 are at most (16(s′+n+2)²)^(s′)/s′! ≤ (192 s′)^(s′) such sets if
-s′ ≥ n + 2. With s′ = s this is at most 2^(a·s) ≤ 2^(7N/8). Hence all
-but a fraction η < 2^(−k) of all pairs (x, y) have C(xy) > s.
+s′ ≥ n + 2. Summing over all sizes s′ ≤ s (smaller circuits are
+covered by s′ = n + 2), at most 2^(a·s) ≤ 2^(7N/8) functions have
+circuits with at most s gates. Hence all but a fraction η ≤ 2^(−k) of all
+pairs (x, y) have C(xy) > s.
 (Counting for the full binary basis suffices, since it contains every
 O.)
 
@@ -98,7 +103,9 @@ are roots of S. So |E_(α,L) (−1)^(S·c)| ≤ ε := (m−1)/2^k. For a
 function h on {0,1}^m let Kh(x) = E_(α,L) h(x + c_(α,L)) − E h. By
 Parseval, Σ_x (Kh)(x)² ≤ ε²·Σ_x h(x)².
 
-Step 4 (a discrete form of Forster's theorem). Let g_y ∈ ℝ^r, for the
+Step 4 (a discrete form of Forster's theorem; cf. Forster 2002 and,
+for graphs with a spectral gap, Alon–Moran–Yehudayoff 2016).
+Let g_y ∈ ℝ^r, for the
 2^m strings y, be vectors in general position. Then there are weights
 w_y > 0 such that, with M = Σ_y w_y g_y g_yᵀ, every leverage score
 ℓ_y = w_y g_yᵀ M⁻¹ g_y is at most ρ₀ := 2(r+1)/2^m.
@@ -124,7 +131,7 @@ changing any strict sign. Take w from Step 4 and let
 Then Q has the signs of A, Σ_y Q(x,y)² = 1/ρ₀ for every x (so
 E_(x,y) Q² = 1/(2(r+1))), and Q(x,y)² ≤ ℓ_y/ρ₀ ≤ 1 by the
 Cauchy–Schwarz inequality for the form M.
- * By Step 2 the pairs with C(xy) ≤ s form a fraction η < 2^(−k). On
+ * By Step 2 the pairs with C(xy) ≤ s form a fraction η ≤ 2^(−k). On
    all other pairs 0 < Q ≤ 1, so Q ≥ Q²; on the exceptional pairs
    Q ≥ Q² − 2. Hence E_(x,y) Q ≥ 1/(2(r+1)) − 2^(1−k).
  * On the other hand Q(x, x + c_(α,L)) < 0 for all x, α, L (Step 1).
