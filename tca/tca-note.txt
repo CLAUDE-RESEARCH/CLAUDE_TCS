@@ -113,9 +113,20 @@ Proof of Theorem B for D = 2. Suppose r ≥ 2; R′ is quadratic.
 For D ≤ 1, R′ is affine, its Walsh spectrum is supported on one point,
 and the ball of radius 1 has m + 1 ≥ 2 points; so r ≤ 0. ∎
 
-The proof is on paper (not in Lean). Theorem B is sharp: for odd m,
-parity attains m − 1; by exhaustive search, the minimum of
-deg_3(Q ⊕ AND_m) over quadratic Q is 0, 0, 2, 2, 4, 4 for m = 1, …, 6.
+The proof is on paper (not in Lean).
+
+Sharpness. Theorem B is sharp for every m. For odd m, parity attains
+m − 1. For even m = 2t, let q be a nondegenerate quadratic form with no
+linear or diagonal terms and Arf(q) ≡ t + 1 (mod 2): a direct sum of
+copies of x_1x_2 (Arf 0) and, if t is even, one copy of e_2(x_1, …, x_4)
+(Arf 1). Let R′ = q* be its dual bent function (quadratic, with R′* = q
+and R′(0) = Arf(q)) and Q(x) = R′(x ⊕ 1^m) + Σ x_i, so deg_2 Q ≤ 2. For
+|α| ≤ 1, W_{R′}(α) = 2^t·(−1)^(q(α)) = 2^t ≡ (−1)^t = −(−1)^(R′(0))
+(mod 3), because q vanishes on 0 and on unit vectors. By the Lemma with
+r = 1, deg_3(Q ⊕ AND_m) ≤ m − 2, so equality holds. (Checked by computer
+for m ≤ 10; exhaustive search also gives the minimum 0, 0, 2, 2, 4, 4
+over all quadratic Q for m = 1, …, 6.) Hence the largest m with
+deg_2 Q ≤ 2 and deg_3(Q ⊕ AND_m) ≤ E is exactly 2⌊E/2⌋ + 2.
 
 
 4. SYMMETRIC FUNCTIONS, D ≤ 11
