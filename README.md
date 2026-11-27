@@ -37,6 +37,12 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
 * **The additive bound is false in general (Lean: `TCAFalse.additive_bound_false`):** the symmetric function Q = ⊕_{i∈I} e_i with
   I = {2,3,4,6,7,9,11,12} on m = 54 variables has deg_F2(Q) = 12 and deg_F3(Q ⊕ AND_54) = 41; with
   I = {2,4,9,11,13,14,15,18,19} on 89 variables the excess is 4 (the largest among symmetric Q with D ≤ 22).
+* **Linear for each fixed degree (Lean-checked reduction plus a published theorem):** in any splitting, some facet function
+  q|_{x_i=0} (which equals h|_{x_i=0}) has deg_F2 ≤ D and deg_F3 ≤ E and depends on at least m − max(D, E) variables
+  (`TCAFacet.facet_reduction`). With the bound deg_F3(f) ≥ n/(deg_F2(f)·4^{deg_F2(f)}) of Gopalan, Lovett and Shpilka for
+  functions depending on all n variables, this gives s(D, E) ≤ max(D, E) + D·E·min(4^D, 2·9^E), so s(D, E) = Θ(E) for each
+  fixed D. For symmetric Q, s(D, E) ≤ 2D + 3E − 2 by periodicity (Fine–Wilf). In general only s(D, E) ≤ 2^{O(D+E)} is known
+  (a splitting is a weak MOD_6 representation of AND; Tardos–Barrington).
 * **Evidence for TCA₂:** it holds for D ≤ 2, for all symmetric Q with D ≤ 30 (complete scans), for all Q
   symmetric within each of two blocks of variables with D ≤ 6, and for all cubics symmetric within three blocks (all block
   sizes).
@@ -51,10 +57,10 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` prints the axioms of the twelve main statements; each depends only on `propext`, `Classical.choice` and
+`Audit.lean` prints the axioms of the thirteen main statements; each depends only on `propext`, `Classical.choice` and
 `Quot.sound`. (`TCA2` and `TCAc` are definitions used as hypotheses, not axioms.)
 Toolchain and Mathlib version are pinned in `lean/lean-toolchain`, `lean/lakefile.toml` and `lean/lake-manifest.json`.
-The folder contains the 36 source files the statements import, a subset of a larger development.
+The folder contains the 37 source files the statements import, a subset of a larger development.
 
 ### References
 
@@ -71,8 +77,12 @@ The folder contains the 36 source files the statements import, a subset of a lar
 * C. Shannon. The synthesis of two-terminal switching circuits. 1949.
 * D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean functions as polynomials modulo composite numbers. 1994.
 * C. Carlet. Boolean Functions for Cryptography and Coding Theory. Cambridge University Press, 2021.
-* P. Gopalan, S. Lovett, A. Shpilka. The complexity of Boolean functions in different characteristics. 2010.
+* N. J. Fine, H. S. Wilf. Uniqueness theorems for periodic functions. 1965.
+* P. Gopalan, S. Lovett, A. Shpilka. On the complexity of Boolean functions in different characteristics. 2010.
 * F. Green. A complex-number Fourier technique for lower bounds on the Mod-m degree. 2000.
 * V. Grolmusz. On the weak mod m representation of Boolean functions. 1995.
 * H. Lee. Quadratic polynomials of small modulus cannot represent OR. [arXiv:1509.08896](https://arxiv.org/abs/1509.08896).
+* Q. Li, X. Sun. On the modulo degree complexity of Boolean functions. COCOON 2017.
+* N. Nisan, M. Szegedy. On the degree of Boolean functions as real polynomials. 1994.
+* X. Sun, Y. Sun, J. Wang, K. Wu, Z. Xia, Y. Zheng. On the degree of Boolean functions as polynomials over Z_m. ICALP 2020.
 * G. Tardos, D. A. Mix Barrington. A lower bound on the mod 6 degree of the OR function. 1998.

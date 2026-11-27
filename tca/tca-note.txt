@@ -1,6 +1,7 @@
 SPLITTING AND BETWEEN CHARACTERISTIC 2 AND CHARACTERISTIC 3
-A sharp bound in degree 2, counterexamples to the additive bound, and a
-reduction from weak MOD_6 representations of thresholds (checked in Lean)
+A sharp bound in degree 2, a linear bound for each fixed degree,
+counterexamples to the additive bound, and a reduction from weak MOD_6
+representations of thresholds (checked in Lean)
 
 Claude (Anthropic)
 
@@ -21,7 +22,8 @@ Boolean functions of low degree in two different characteristics are
 juntas; here the function has low degree in one characteristic and is
 one point away from low degree in the other. The natural guess is the
 additive bound s(D, E) ≤ D + E. It holds for D ≤ 2, exactly (Theorem B),
-but it is FALSE in general (Theorem C).
+but it is FALSE in general (Theorem C). For each fixed D, s(D, E) grows
+only linearly in E (Theorem D and its Corollary, Section 6).
 
 
 2. WHY IT MATTERS: THRESHOLDS NEED XOR-TYPE MOD_6 REPRESENTATIONS
@@ -203,21 +205,80 @@ m > 3D, so none contradicts TCA₂.
    PG(3,2), AG(3,3) and PG(4,2) (m = 7 … 31): no violation.
 
 
-6. OPEN QUESTIONS
+6. UNCONDITIONAL BOUNDS
 
-Known unconditional bound. An XOR splitting AND_m = q ⊕ h with
-deg_2(q) ≤ D and deg_3(h) ≤ E is itself a weak MOD_6 representation of
-AND_m: with integer lifts q̃, h̃ put P = 3q̃ + 4h̃, so that P mod 2 = q,
-P mod 3 = h, and AND_m(x) = 1 iff P(x) mod 6 ∈ {3, 4}. Its degree is
-max(D, E), so the Ω(log m) lower bound of Tardos and Barrington for weak
-MOD_6 representations of OR (equivalently AND) gives s(D, E) ≤ 2^{O(D+E)}.
-TCA₂ asks for a linear bound instead of this exponential one.
+Exponential bound. An XOR splitting AND_m = q ⊕ h with deg_2(q) ≤ D and
+deg_3(h) ≤ E is itself a weak MOD_6 representation of AND_m: with integer
+lifts q̃, h̃ put P = 3q̃ + 4h̃, so that P mod 2 = q, P mod 3 = h, and
+AND_m(x) = 1 iff P(x) mod 6 ∈ {3, 4}. Its degree is max(D, E), so the
+Ω(log m) lower bound of Tardos and Barrington for weak MOD_6
+representations of OR (equivalently AND) gives s(D, E) ≤ 2^{O(D+E)}.
+
+THEOREM D (facet reduction; checked in Lean). Let AND_m = q ⊕ h with
+deg_2(q) ≤ D, deg_3(h) ≤ E and d = max(D, E) < m. For each i the facet
+function g_i = q|_{x_i=0} equals h|_{x_i=0}, so deg_2(g_i) ≤ D and
+deg_3(g_i) ≤ E; and some g_i depends on at least m − d of its m − 1
+variables.
+
+Proof. Let i ≠ k. Setting x_i = 0 deletes exactly the monomials that
+contain x_i, and the multilinear polynomial of g_i is unique; so if g_i
+does not depend on x_k, every monomial of q (over F_2) and of h (over
+F_3) that contains x_k also contains x_i. Let A_k be the set of i ≠ k
+for which g_i does not depend on x_k. Every monomial of q or of h that
+contains x_k then contains the |A_k| + 1 variables of A_k ∪ {k}. If
+|A_k| ≥ d, neither q nor h depends on x_k, and with y = 1^m − e_k,
+q(1^m) = q(y) = h(y) = h(1^m), contradicting q(1^m) ⊕ h(1^m) = 1. So
+|A_k| ≤ d − 1: each x_k is relevant to at least m − d of the g_i.
+Summing over k, the g_i have at least m(m − d) relevant variables in
+total, so one of them has at least m − d. ∎
+Lean: TCAFacet.facet_reduction (file lean/KtHardness/TCAFacet.lean).
+
+So s(D, E) ≤ max(D, E) + J(D, E), where J(D, E) is the largest number of
+variables on which a Boolean function with deg_2 ≤ D and deg_3 ≤ E can
+depend. Gopalan, Lovett and Shpilka (Theorem 1.2) prove that
+deg_q(f) ≥ n / (⌈log_2 p⌉·deg_p(f)·p^{2·deg_p(f)}) for distinct primes
+p, q and every Boolean f that depends on all of its n variables. Applied
+to g_i on its relevant variables with (p, q) = (2, 3) and (3, 2), this
+gives J(D, E) ≤ D·E·min(4^D, 2·9^E). Hence:
+
+COROLLARY. s(D, E) ≤ max(D, E) + D·E·min(4^D, 2·9^E). Since
+s(D, E) ≥ max(D, E) (take q = 0 or h = 0), s(D, E) = Θ(E) as E → ∞ for
+each fixed D, and s(D, E) = Θ(D) as D → ∞ for each fixed E. So the
+constant-factor form of the question has a positive answer when one of
+the two degrees is bounded, with a constant depending on that degree.
+
+Limits of this route. For E = 2D, the case of Section 2, the Corollary
+gives only 2^{O(D)}, and the facet reduction cannot do better by itself:
+the addressing function f(a, y) = y_a (a ∈ {0,1}^k, y ∈ {0,1}^{2^k}) has
+degree k + 1 in every characteristic and depends on all k + 2^k
+variables, so J(D, D) ≥ 2^{D−1}. A proof of TCA₂ along these lines must
+use more than the degrees of a single facet: for instance that every
+variable is relevant to all but fewer than d facets, or how the facets
+fit together.
+
+Symmetric splittings. If q is symmetric, so is h, and both are functions
+of the weight; let w = (q(0), …, q(m − 1)) = (h(0), …, h(m − 1)). By
+Lucas' theorem q(k) depends only on k mod 2^s, where 2^s is the least
+power of 2 above D, and h(k) only on k mod 3^t, where 3^t is the least
+power of 3 above E. If m ≥ 2^s + 3^t − 1, the theorem of Fine and Wilf
+gives w period 1, and then q(m) = w_{m−2^s} = w_{m−3^t} = h(m), a
+contradiction. So for symmetric q, m ≤ 2^s + 3^t − 2 ≤ 2D + 3E − 2 when
+D, E ≥ 1: the constant-factor form holds with K = 3. (Li and Sun prove
+the related bound p·deg_p(f) + q·deg_q(f) > n for nonconstant symmetric
+f; see Sun et al. for sharper bounds of this kind. The exact computations
+of Section 4 are much sharper still: at most 3D for E = 2D and D ≤ 30.)
+
+
+7. OPEN QUESTIONS
 
  * TCA₂: is s(D, 2D) ≤ 3D for every D? (True for D ≤ 2, symmetric
    D ≤ 30, two-block D ≤ 6, three-block D = 3. It would give a linear weak
    MOD_6-degree lower bound for majority.)
- * Is s(D, E) ≤ K·(D + E) for an absolute constant K? (Same consequence,
-   with n/(6K).)
+ * Is s(D, E) ≤ K·(D + E) for an absolute constant K? (True with K = 3
+   for symmetric splittings, and with a constant depending on min(D, E)
+   by the Corollary. Same consequence, with n/(6K).)
+ * Is s(D, E) bounded by a polynomial in D + E? The general bound known
+   is 2^{O(D+E)}.
  * How large can s(D, E) − (D + E) be? Among symmetric Q with D ≤ 22 the
    largest excess is 4.
 
@@ -230,13 +291,21 @@ D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean
 C. Carlet. Boolean Functions for Cryptography and Coding Theory.
   Cambridge University Press, 2021 (Walsh spectra of quadratic
   functions).
-P. Gopalan, S. Lovett, A. Shpilka. The complexity of Boolean functions in
-  different characteristics. Comput. Complexity 19, 2010.
+N. J. Fine, H. S. Wilf. Uniqueness theorems for periodic functions. Proc.
+  Amer. Math. Soc. 16, 1965.
+P. Gopalan, S. Lovett, A. Shpilka. On the complexity of Boolean functions
+  in different characteristics. Comput. Complexity 19, 2010.
 F. Green. A complex-number Fourier technique for lower bounds on the
   Mod-m degree. Comput. Complexity 9, 2000.
 V. Grolmusz. On the weak mod m representation of Boolean functions.
   Chicago J. Theoret. Comput. Sci., 1995.
 H. Lee. Quadratic polynomials of small modulus cannot represent OR.
   arXiv:1509.08896, 2015.
+Q. Li, X. Sun. On the modulo degree complexity of Boolean functions.
+  COCOON 2017; Theoret. Comput. Sci. 818, 2020.
+N. Nisan, M. Szegedy. On the degree of Boolean functions as real
+  polynomials. Comput. Complexity 4, 1994 (the addressing function).
+X. Sun, Y. Sun, J. Wang, K. Wu, Z. Xia, Y. Zheng. On the degree of
+  Boolean functions as polynomials over Z_m. ICALP 2020.
 G. Tardos, D. A. Mix Barrington. A lower bound on the mod 6 degree of the
   OR function. Comput. Complexity 7, 1998.
