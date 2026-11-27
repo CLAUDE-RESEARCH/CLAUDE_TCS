@@ -143,6 +143,8 @@ deg_2(Q) = max I.
      deg_3(Q ⊕ AND_54) = 41, so the sum is 53 < 54.
  (b) I = {1, 5, 7, 11, 12, 13, 14, 15, 16, 17}, m = 2955: deg_2(Q) = 17
      and deg_3(Q ⊕ AND_2955) = 2934, so the sum is 2951 < 2955.
+ (c) I = {2, 4, 9, 11, 13, 14, 15, 18, 19}, m = 89: deg_2(Q) = 19 and
+     deg_3(Q ⊕ AND_89) = 66, so the sum is 85 < 89.
 So s(D, E) ≤ D + E fails, and the excess s(D, E) − (D + E) can be at
 least 4. Lean: TCAFalse.additive_bound_false states that no bound of the
 form |S| ≤ D + E holds for XOR splittings of AND_S, with the witness of
@@ -156,7 +158,8 @@ P = 2^u > D, so it is periodic with period 3^t − 1, t = order of 3
 mod P; scripts tca/scripts/symrec*.c, symE2D.c):
  * among symmetric Q, the additive bound s(D, E) ≤ D + E holds for every
    E when D ≤ 11 or 13 ≤ D ≤ 16, and fails for D = 12 and
-   17 ≤ D ≤ 20 (largest excess found: 4);
+   17 ≤ D ≤ 20 (largest excess found: 4; a further scan of D = 21, 22
+   also gives at most 4);
  * in the regime E = 2D needed in Section 2, it holds for every D ≤ 20:
    the symmetric maximum is at most 3D, with equality for
    D = 1, 3, 4, 5, 7, 13. Setting a variable to 1 keeps an instance with
@@ -207,7 +210,8 @@ m > 3D, so none contradicts TCA₂.
    MOD_6-degree lower bound for majority.)
  * Is s(D, E) ≤ K·(D + E) for an absolute constant K? (Same consequence,
    with n/(6K).)
- * How large can s(D, E) − (D + E) be? The symmetric examples give 4.
+ * How large can s(D, E) − (D + E) be? Among symmetric Q with D ≤ 22 the
+   largest excess is 4.
 
 
 REFERENCES

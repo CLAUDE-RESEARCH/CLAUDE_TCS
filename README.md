@@ -36,7 +36,7 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
   sharp (Walsh spectra of quadratics; sharpness via duals of quadratic bent functions with prescribed Arf invariant).
 * **The additive bound is false in general (Lean: `TCAFalse.additive_bound_false`):** the symmetric function Q = ⊕_{i∈I} e_i with
   I = {2,3,4,6,7,9,11,12} on m = 54 variables has deg_F2(Q) = 12 and deg_F3(Q ⊕ AND_54) = 41; with
-  I = {1,5,7,11,...,17} on 2955 variables the excess is 4.
+  I = {2,4,9,11,13,14,15,18,19} on 89 variables the excess is 4 (the largest among symmetric Q with D ≤ 22).
 * **Evidence for TCA₂:** it holds for D ≤ 2, for all symmetric Q with D ≤ 30 (complete scans), for all Q
   symmetric within each of two blocks of variables with D ≤ 6, and for all cubics symmetric within three blocks (all block
   sizes).
