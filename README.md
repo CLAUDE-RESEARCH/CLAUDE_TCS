@@ -22,21 +22,23 @@ size thresholds.
 * Lean: [lean/](lean/) — main statements `KtHardness.MCSP_sign_rank`, `KtHardness.MCSP_thrMaj`,
   `KtHardness.MCSP_thrMaj_size`, `KtHardness.MCSP_unbounded_error`, `KtHardness.MCSP_threshold_circuits`.
 
-## Splitting AND between characteristic 2 and characteristic 3 (conjecture and partial results)
+## Splitting AND between characteristic 2 and characteristic 3
 
-**Conjecture (TCA).** For every Boolean function Q on m variables, deg_F2(Q) + deg_F3(Q ⊕ AND_m) ≥ m.
+Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(Q) ≤ D and deg_F3(Q ⊕ AND_m) ≤ E.
 
 * **Why it matters (Lean-checked reduction).** If a MOD_6∘AND_D circuit (weak representation with an accepting set) computes
   the threshold T_{>W} on n variables with 2D ≤ W ≤ n − 2D − 1, then for every set S of W + 1 variables AND_S = q ⊕ h with
-  deg_F2 q ≤ D and deg_F3 h ≤ 2D
-  (`ThresholdXor.threshold_xor`, `ThresholdXor.threshold_and_split`). Hence, if TCA holds, majority on n variables has weak
-  MOD_6 degree at least about n/6 (`ThresholdXor.majority_lb_of_TCA`). No superlogarithmic MOD_6-degree lower bound in this accepting-set
-  sense is known to me for an explicit function (Tardos–Barrington: Ω(log n) for OR), so TCA is a strong statement and may be hard or false.
-* **Proved on paper:** TCA for deg_F2(Q) ≤ 2 (Walsh spectra of quadratics), and the bound is sharp for every m (dual bent
-  functions), so the exact maximum for deg_F2(Q) ≤ 2 is m = 2⌊E/2⌋ + 2; consistent with exhaustive searches.
-* **Computer-checked:** TCA for all symmetric Q with deg_F2(Q) ≤ 11 and every m, and for all Q symmetric within each of two
-  blocks of variables with deg_F2(Q) ≤ 5 and all block sizes (periodicity makes the finite scans complete); no counterexample
-  in further structured families (exhaustive small cases, cubics invariant under 2-transitive Steiner triple systems).
+  deg_F2 q ≤ D and deg_F3 h ≤ 2D (`ThresholdXor.threshold_xor`, `ThresholdXor.threshold_and_split`). So the open statement
+  **TCA₂: s(D, 2D) ≤ 3D** would give weak MOD_6 degree at least about n/6 for majority (`ThresholdXor.majority_lb_of_TCA2`),
+  and s(D, E) ≤ K(D + E) would give n/(6K) (`ThresholdXor.majority_lb_of_TCAc`). No superlogarithmic MOD_6-degree lower bound
+  in this accepting-set sense is known to me for an explicit function.
+* **Degree 2, exactly (paper proof):** s(2, E) = 2⌊E/2⌋ + 2, i.e. the additive bound s(D, E) ≤ D + E holds for D ≤ 2 and is
+  sharp (Walsh spectra of quadratics; sharpness via duals of quadratic bent functions with prescribed Arf invariant).
+* **The additive bound is false in general (exact computation):** the symmetric function Q = ⊕_{i∈I} e_i with
+  I = {2,3,4,6,7,9,11,12} on m = 54 variables has deg_F2(Q) = 12 and deg_F3(Q ⊕ AND_54) = 41; with
+  I = {1,5,7,11,...,17} on 2955 variables the excess is 4.
+* **Evidence for TCA₂:** it holds for D ≤ 2, for all symmetric Q with D ≤ 20 (complete scan using periodicity), and for all Q
+  symmetric within each of two blocks of variables with D ≤ 5 (all block sizes).
 * Note: [tca/tca-note.pdf](tca/tca-note.pdf) (source tca/tca-note.txt); scripts in tca/scripts/.
 
 ### Checking the Lean proofs
@@ -48,8 +50,8 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` prints the axioms of the nine main statements; each depends only on `propext`, `Classical.choice` and
-`Quot.sound`. (`TCA` is a definition used as a hypothesis, not an axiom.)
+`Audit.lean` prints the axioms of the eleven main statements; each depends only on `propext`, `Classical.choice` and
+`Quot.sound`. (`TCA2` and `TCAc` are definitions used as hypotheses, not axioms.)
 Toolchain and Mathlib version are pinned in `lean/lean-toolchain`, `lean/lakefile.toml` and `lean/lake-manifest.json`.
 The folder contains the 35 source files the statements import, a subset of a larger development.
 
@@ -69,6 +71,7 @@ The folder contains the 35 source files the statements import, a subset of a lar
 * D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean functions as polynomials modulo composite numbers. 1994.
 * C. Carlet. Boolean Functions for Cryptography and Coding Theory. Cambridge University Press, 2021.
 * P. Gopalan, S. Lovett, A. Shpilka. The complexity of Boolean functions in different characteristics. 2010.
+* F. Green. A complex-number Fourier technique for lower bounds on the Mod-m degree. 2000.
 * V. Grolmusz. On the weak mod m representation of Boolean functions. 1995.
 * H. Lee. Quadratic polynomials of small modulus cannot represent OR. [arXiv:1509.08896](https://arxiv.org/abs/1509.08896).
 * G. Tardos, D. A. Mix Barrington. A lower bound on the mod 6 degree of the OR function. 1998.

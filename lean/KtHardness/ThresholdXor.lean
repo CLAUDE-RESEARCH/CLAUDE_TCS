@@ -12,10 +12,12 @@ satisfied AND gates lies, modulo 6, in its acceptance set. Write `P₂, P₃` fo
   weight `≥ n − 2D` (the same, applied to the circuit with all literals flipped), so every nonempty column `{P₃ = β}` contains both
   rejected and accepted points; since acceptance depends only on `(P₂, P₃)`, on each column acceptance is `[P₂ = a_β]`.
 * `ThresholdXor.threshold_and_split`: restricting to a `(W+1)`-set `S` turns the threshold into the conjunction of `S`.
-* `ThresholdXor.TCA`: the two-characteristic AND conjecture (an XOR splitting of `AND_S` into parts of `F₂`-degree `≤ D` and
-  `F₃`-degree `≤ E` forces `|S| ≤ D + E`), stated as a hypothesis. It is open in general (a paper proof covers `D ≤ 2`).
-* `ThresholdXor.threshold_lb_of_TCA`: under `TCA`, no `MOD_6 ∘ AND_D` circuit computes `T ↦ (W < |T|)` when `3D ≤ W` and
+* `ThresholdXor.TCA2`: the two-characteristic AND statement at `E = 2D` (an XOR splitting of `AND_S` into parts of `F₂`-degree
+  `≤ D` and `F₃`-degree `≤ 2D` forces `|S| ≤ 3D`), stated as a hypothesis. It is open (true for `D ≤ 2` on paper and for
+  symmetric functions with `D ≤ 20` by computer). The general additive form `|S| ≤ D + E` is false.
+* `ThresholdXor.threshold_lb_of_TCA2`: under `TCA2`, no `MOD_6 ∘ AND_D` circuit computes `T ↦ (W < |T|)` when `3D ≤ W` and
   `W + 2D + 1 ≤ n`. With `n = 2W + 1` this says that majority needs fan-in (degree) at least `(n + 1)/6`.
+* `ThresholdXor.TCAc`, `ThresholdXor.threshold_lb_of_TCAc`: the same with a multiplicative constant `K` (`|S| ≤ K (D + E)`).
 -/
 
 namespace ThresholdXor
@@ -220,29 +222,61 @@ theorem threshold_and_split (C : ModAnd n 6) {D W : ℕ} (hD : ∀ g ∈ C.gates
     rw [inter_eq_right.mpr hST]
     omega
 
-/-- **The two-characteristic AND conjecture (open; a paper proof covers `D ≤ 2`).** An XOR splitting of the conjunction of `S`
-into a Boolean function of `F₂`-degree `≤ D` and one of `F₃`-degree `≤ E` forces `|S| ≤ D + E`. -/
-def TCA : Prop :=
-  ∀ (m D E : ℕ) (S : Finset (Fin m)) (q h : Finset (Fin m) → Bool),
+/-- **The two-characteristic AND statement at `E = 2D`** (open). An XOR splitting of the conjunction of `S` into a Boolean
+function of `F₂`-degree `≤ D` and one of `F₃`-degree `≤ 2D` forces `|S| ≤ 3D`. It holds for `D ≤ 2` (paper proof) and, by
+computer, for symmetric functions with `D ≤ 20`. The general additive form `|S| ≤ D + E` is false: the symmetric function
+`⊕_{i ∈ {2,3,4,6,7,9,11,12}} e_i` on 54 variables has `F₂`-degree 12 while its XOR with `AND_54` has `F₃`-degree 41. -/
+def TCA2 : Prop :=
+  ∀ (m D : ℕ) (S : Finset (Fin m)) (q h : Finset (Fin m) → Bool),
     DegLE D (fun T => if q T then (1 : ZMod 2) else 0) →
-    DegLE E (fun T => if h T then (1 : ZMod 3) else 0) →
-    (∀ T, (xor (q T) (h T) = true ↔ S ⊆ T)) → S.card ≤ D + E
+    DegLE (2 * D) (fun T => if h T then (1 : ZMod 3) else 0) →
+    (∀ T, (xor (q T) (h T) = true ↔ S ⊆ T)) → S.card ≤ 3 * D
 
-/-- **Conditional threshold lower bound.** Under `TCA`, no `MOD_6 ∘ AND_D` circuit computes `T ↦ (W < |T|)` when `3D ≤ W` and
+/-- **Conditional threshold lower bound.** Under `TCA2`, no `MOD_6 ∘ AND_D` circuit computes `T ↦ (W < |T|)` when `3D ≤ W` and
 `W + 2D + 1 ≤ n`. -/
-theorem threshold_lb_of_TCA (hT : TCA) (C : ModAnd n 6) {D W : ℕ} (hD : ∀ g ∈ C.gates, g.length ≤ D)
+theorem threshold_lb_of_TCA2 (hT : TCA2) (C : ModAnd n 6) {D W : ℕ} (hD : ∀ g ∈ C.gates, g.length ≤ D)
     (hW3 : 3 * D ≤ W) (hn : W + 2 * D + 1 ≤ n) : ¬ ∀ T, C.accepts T ↔ W < T.card := by
   intro hC
   have hcard : W + 1 ≤ (univ : Finset (Fin n)).card := by rw [card_univ, Fintype.card_fin]; omega
   obtain ⟨S, -, hS⟩ := exists_subset_card_eq hcard
   obtain ⟨q, h, hq, hh, hx⟩ := threshold_and_split C hD (by omega) hn hC S hS
-  have := hT n D (2 * D) S q h hq hh hx
+  have := hT n D S q h hq hh hx
   omega
 
-/-- **Majority (conditional).** Under `TCA`, a `MOD_6 ∘ AND_D` circuit computing majority on `2W + 1` variables needs
+/-- **Majority (conditional).** Under `TCA2`, a `MOD_6 ∘ AND_D` circuit computing majority on `2W + 1` variables needs
 `3D > W`, i.e. degree at least `(n + 1)/6`. -/
-theorem majority_lb_of_TCA (hT : TCA) {W : ℕ} (C : ModAnd (2 * W + 1) 6) {D : ℕ}
+theorem majority_lb_of_TCA2 (hT : TCA2) {W : ℕ} (C : ModAnd (2 * W + 1) 6) {D : ℕ}
     (hD : ∀ g ∈ C.gates, g.length ≤ D) (hD3 : 3 * D ≤ W) : ¬ ∀ T, C.accepts T ↔ W < T.card :=
-  threshold_lb_of_TCA hT C hD hD3 (by omega)
+  threshold_lb_of_TCA2 hT C hD hD3 (by omega)
+
+/-- **Weakened two-characteristic AND statement with a multiplicative constant `K`** (open for every `K ≥ 1`): an XOR
+splitting of the conjunction of `S` into a Boolean function of `F₂`-degree `≤ D` and one of `F₃`-degree `≤ E` forces
+`|S| ≤ K (D + E)`. -/
+def TCAc (K : ℕ) : Prop :=
+  ∀ (m D E : ℕ) (S : Finset (Fin m)) (q h : Finset (Fin m) → Bool),
+    DegLE D (fun T => if q T then (1 : ZMod 2) else 0) →
+    DegLE E (fun T => if h T then (1 : ZMod 3) else 0) →
+    (∀ T, (xor (q T) (h T) = true ↔ S ⊆ T)) → S.card ≤ K * (D + E)
+
+/-- **Conditional threshold lower bound from the weakened statement.** Under `TCAc K` with `K ≥ 1`, no `MOD_6 ∘ AND_D`
+circuit computes `T ↦ (W < |T|)` when `3 K D ≤ W` and `W + 2D + 1 ≤ n`. -/
+theorem threshold_lb_of_TCAc {K : ℕ} (hK : 1 ≤ K) (hT : TCAc K) (C : ModAnd n 6) {D W : ℕ}
+    (hD : ∀ g ∈ C.gates, g.length ≤ D) (hW : 3 * K * D ≤ W) (hn : W + 2 * D + 1 ≤ n) :
+    ¬ ∀ T, C.accepts T ↔ W < T.card := by
+  intro hC
+  have h2 : 2 * D ≤ W := by nlinarith
+  have hcard : W + 1 ≤ (univ : Finset (Fin n)).card := by rw [card_univ, Fintype.card_fin]; omega
+  obtain ⟨S, -, hS⟩ := exists_subset_card_eq hcard
+  obtain ⟨q, h, hq, hh, hx⟩ := threshold_and_split C hD h2 hn hC S hS
+  have hb := hT n D (2 * D) S q h hq hh hx
+  rw [hS] at hb
+  nlinarith
+
+/-- **Majority (conditional on the weakened statement).** Under `TCAc K`, a `MOD_6 ∘ AND_D` circuit computing majority on
+`2W + 1` variables needs `3 K D > W`, i.e. degree at least about `n / (6K)`. -/
+theorem majority_lb_of_TCAc {K : ℕ} (hK : 1 ≤ K) (hT : TCAc K) {W : ℕ} (C : ModAnd (2 * W + 1) 6) {D : ℕ}
+    (hD : ∀ g ∈ C.gates, g.length ≤ D) (hW : 3 * K * D ≤ W) : ¬ ∀ T, C.accepts T ↔ W < T.card := by
+  have h2 : 2 * D ≤ W := by nlinarith
+  exact threshold_lb_of_TCAc hK hT C hD hW (by omega)
 
 end ThresholdXor

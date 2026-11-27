@@ -7,5 +7,7 @@ import KtHardness.ThresholdXor
 #print axioms KtHardness.MCSP_unbounded_error
 #print axioms ThresholdXor.threshold_xor
 #print axioms ThresholdXor.threshold_and_split
-#print axioms ThresholdXor.threshold_lb_of_TCA
-#print axioms ThresholdXor.majority_lb_of_TCA
+#print axioms ThresholdXor.threshold_lb_of_TCA2
+#print axioms ThresholdXor.majority_lb_of_TCA2
+#print axioms ThresholdXor.threshold_lb_of_TCAc
+#print axioms ThresholdXor.majority_lb_of_TCAc
