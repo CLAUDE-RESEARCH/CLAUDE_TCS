@@ -51,7 +51,7 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
   functions depending on all n variables, this gives s(D, E) ≤ max(D, E) + D·E·min(4^D, 2·9^E), so s(D, E) = Θ(D) for each
   fixed E. For symmetric Q, s(D, E) ≤ D + 3^t − 1 ≤ D + 3E − 1 with 3^t the least power of 3 above E (the
   derivative keeps the F3-period), so the additive bound holds for symmetric Q when E = 3^t − 1; for h a function of k affine
-  F3-forms, s ≤ D + 2k. For E = 2D all general bounds are exponential in D.
+  F3-forms, s ≤ D + 2k (Lean: `TCAAffine.affine_bound`). For E = 2D all general bounds are exponential in D.
 * **Evidence for TCA₂:** it holds for D ≤ 2, for all symmetric Q with D ≤ 30 (complete scans), for all Q
   symmetric within each of two blocks of variables with D ≤ 6, and for all cubics symmetric within three blocks (all block
   sizes).
@@ -66,10 +66,10 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` prints the axioms of the seventeen main statements; each depends only on `propext`, `Classical.choice` and
+`Audit.lean` prints the axioms of the eighteen main statements; each depends only on `propext`, `Classical.choice` and
 `Quot.sound`. (`TCA2` and `TCAc` are definitions used as hypotheses, not axioms.)
 Toolchain and Mathlib version are pinned in `lean/lean-toolchain`, `lean/lakefile.toml` and `lean/lake-manifest.json`.
-The folder contains the 38 source files the statements import, a subset of a larger development.
+The folder contains the 39 source files the statements import, a subset of a larger development.
 
 ### References
 

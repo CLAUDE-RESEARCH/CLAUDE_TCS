@@ -3,6 +3,7 @@ import KtHardness.ThresholdXor
 import KtHardness.TCAFalse
 import KtHardness.TCAFacet
 import KtHardness.TCADeriv
+import KtHardness.TCAAffine
 #print axioms KtHardness.MCSP_sign_rank
 #print axioms KtHardness.MCSP_threshold_circuits
 #print axioms KtHardness.MCSP_thrMaj
@@ -20,3 +21,4 @@ import KtHardness.TCADeriv
 #print axioms TCADeriv.bnd_two
 #print axioms TCADeriv.threshold_lb
 #print axioms TCADeriv.majority_lb
+#print axioms TCAAffine.affine_bound

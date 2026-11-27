@@ -302,9 +302,10 @@ class of Boolean functions that is closed under h ↦ h(x) ⊕ h(x ⊕ e_j)
 (a function no longer depending on x_j) and all of whose members have
 F_3-degree ≤ μ, then m ≤ D + μ. Two cases:
 
- * Affine forms. If h(x) = φ(L_1(x), …, L_k(x)) with L_i affine forms
-   over F_3 and φ: F_3^k → {0, 1}, the derivative is again a function of
-   the same forms (with x_j = 0), of degree ≤ 2k; so m ≤ D + 2k.
+ * Affine forms (checked in Lean: TCAAffine.affine_bound). If
+   h(x) = φ(L_1(x), …, L_k(x)) with L_i affine forms over F_3 and
+   φ: F_3^k → {0, 1}, the derivative is again a function of the same
+   forms (with x_j = 0), of degree ≤ 2k; so m ≤ D + 2k.
  * Symmetric splittings. A symmetric function has F_3-degree < 3^t iff
    its value depends only on the weight mod 3^t (Lucas). The derivative
    of a symmetric splitting is symmetric, q′(k) = q(k) ⊕ q(k + 1) and
