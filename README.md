@@ -18,7 +18,7 @@ The ingredients are classical (Lupanov, Shannon, the small-bias space of Alon–
 in Razborov–Sherstov); the application to MCSP and the formal proof are the contribution. Nothing is claimed for small
 size thresholds.
 
-* Proof: [proof/mcsp-thrmaj.pdf](proof/mcsp-thrmaj.pdf) (source: proof/mcsp-thrmaj.txt)
+* Proof: [proof/mcsp-thrmaj.pdf](proof/mcsp-thrmaj.pdf) (LaTeX source: proof/mcsp-thrmaj.tex)
 * Lean: [lean/](lean/) — main statements `KtHardness.MCSP_sign_rank`, `KtHardness.MCSP_thrMaj`,
   `KtHardness.MCSP_thrMaj_size`, `KtHardness.MCSP_unbounded_error`, `KtHardness.MCSP_threshold_circuits`.
 
@@ -62,7 +62,7 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
 * **Combinatorial form (paper, computer-checked):** s(D, E) is the largest m for which a hypergraph H on m vertices with edges of
   size ≤ D (the monomials of Q(1 − x), complemented if it is 1 at 0) has ec(H[T]) ≡ −(−1)^{|T|} (mod 3) for every vertex set T with |T| > E, where ec counts
   the sets of edges inside T whose union is T. Also: if Q has a nonzero period, Q(x ⊕ v) = Q(x), then m ≤ E + 1.
-* Note: [tca/tca-note.pdf](tca/tca-note.pdf) (source tca/tca-note.txt); scripts in tca/scripts/.
+* Note: [tca/tca-note.pdf](tca/tca-note.pdf) (LaTeX source: tca/tca-note.tex); scripts in tca/scripts/.
 
 ### Checking the Lean proofs
 
@@ -77,6 +77,16 @@ lake env lean Audit.lean
 `Quot.sound`. (`TCA2` and `TCAc` are definitions used as hypotheses, not axioms.)
 Toolchain and Mathlib version are pinned in `lean/lean-toolchain`, `lean/lakefile.toml` and `lean/lake-manifest.json`.
 The folder contains the 39 source files the statements import, a subset of a larger development.
+
+### Building the PDFs
+
+The PDFs are built from the LaTeX sources with Tectonic 0.17.0 (any LaTeX distribution with `amsmath` and `hyperref` also
+works):
+
+```bash
+tectonic proof/mcsp-thrmaj.tex
+tectonic tca/tca-note.tex
+```
 
 ### References
 

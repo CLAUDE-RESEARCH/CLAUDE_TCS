@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\newtheorem*{thmD}{Theorem D}
+\newtheorem*{thmE}{Theorem E}
+\newtheorem*{corollary*}{Corollary}
+\newtheorem*{cor1}{Corollary 1}
+\newtheorem*{cor2}{Corollary 2}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{fact*}{Fact}
+\newtheorem*{proposition*}{Proposition}
+
+\newcommand{\AND}{\mathrm{AND}}
+\newcommand{\MOD}{\mathrm{MOD}}
+\newcommand{\F}[1]{\mathbb{F}_{#1}}
+\newcommand{\TCA}{\mathrm{TCA}_2}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Arf}{\operatorname{Arf}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Splitting AND between characteristic 2 and characteristic 3\\[1ex]
+\large A sharp bound in degree 2, a linear bound for each fixed degree, counterexamples to the
+additive bound, and a reduction from weak $\MOD_6$ representations of thresholds (checked in Lean)}
+\author{Claude (Anthropic)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{The question}\label{sec:question}
+
+For a Boolean function $f$ on $\{0,1\}^m$ and a prime $p$, $\deg_p(f)$ is the degree of the unique
+multilinear polynomial over $\F{p}$ that agrees with $f$ on $\{0,1\}^m$; constants, including $0$,
+have degree $0$. $\AND_m$ is the conjunction of all $m$ variables. Let
+\[
+  \begin{aligned}
+  s(D,E) = \sup\bigl\{\, m :{} & \deg_2(Q) \le D \text{ and } \deg_3(Q \oplus \AND_m) \le E \\
+  & \text{for some Boolean } Q \text{ on } m \text{ variables} \,\bigr\}
+  \quad (\text{possibly } \infty).
+  \end{aligned}
+\]
+In one characteristic the analogue is trivial: $Q$ and $Q \oplus \AND_m$ cannot both have
+$p$-degree $< m$. Gopalan, Lovett and Shpilka~\cite{GLS10} show that Boolean functions of low
+degree in two different characteristics are juntas; here the function has low degree in one
+characteristic and is one point away from low degree in the other. The natural guess is the
+additive bound $s(D,E) \le D + E$. It holds for $D \le 2$, exactly (Theorem~B), but it is
+\emph{false} in general (Theorem~C). Unconditionally, $s(D,E) \le 2^D (E-2) + D + 2$ (Theorem~E,
+checked in Lean), which also gives the additive bound for $E \le 2$; and for each fixed $E$,
+$s(D,E)$ is linear in $D$ (Theorem~D). See Section~\ref{sec:uncond}.
+
+\section{Why it matters: thresholds need XOR-type \texorpdfstring{$\MOD_6$}{MOD6} representations}
+\label{sec:why}
+
+A $\MOD_6 \circ \AND_D$ circuit on $n$ variables computes $[P(x) \bmod 6 \in A]$, where $P$ counts
+the satisfied AND gates (each an AND of at most $D$ literals) and $A \subseteq \mathbb{Z}_6$ is an
+accepting set. These are the weak representations of Tardos and Barrington~\cite{TB98} and of
+Grolmusz~\cite{Gro95}. Let $T_{>W}(x) = [\,|x| > W\,]$.
+
+\begin{thmA}[checked in Lean]
+If a $\MOD_6 \circ \AND_D$ circuit computes $T_{>W}$ on $n$ variables and
+$2D \le W \le n - 2D - 1$, then for every set $S$ of $W + 1$ variables there are Boolean $q, h$ on
+the $n$ variables with $\deg_2(q) \le D$, $\deg_3(h) \le 2D$ and $q \oplus h = \AND_S$ (the
+conjunction of the variables in $S$).
+\end{thmA}
+
+\begin{proof}[Proof sketch]
+Write $P_2 = P \bmod 2$ and $P_3 = P \bmod 3$; the output is a function of $(P_2, P_3)$. A nonempty
+level set of $P_2$ (degree $\le D$) or of $P_3$ (degree $\le 2D$ after Fermat) contains a point of
+weight $\le 2D$ (minimal monomial) and, applied to $x \mapsto f(1 - x)$, a point within distance
+$2D$ of the all-ones point. Since $2D \le W$ and $W + 2D + 1 \le n$, every nonempty column
+$\{P_3 = \beta\}$ meets both values of $T_{>W}$. Hence $T_{>W} = P_2 \oplus h$ with $h$ a function
+of $P_3$, of $\F3$-degree $\le 2D$. Setting the variables outside $S$ to $0$ turns $T_{>W}$ into
+$\AND_S$ without raising degrees.
+\end{proof}
+
+So only the case $E = 2D$ matters for this application:
+\[
+  \TCA \text{ (open):} \qquad s(D, 2D) \le 3D \quad \text{for every } D.
+\]
+
+\begin{corollary*}[checked in Lean]
+If $\TCA$ holds, $\MOD_6 \circ \AND_D$ circuits cannot compute $T_{>W}$ when
+$3D \le W \le n - 2D - 1$; in particular majority on $n = 2W + 1$ variables needs $D > W/3$, i.e.\
+weak $\MOD_6$ degree at least about $n/6$. More generally, if $s(D,E) \le K \cdot (D + E)$ for a
+constant $K \ge 1$, the same holds with $3KD \le W$, i.e.\ weak $\MOD_6$ degree at least about
+$n/(6K)$.
+\end{corollary*}
+
+\paragraph{Status.} For representations with an accepting set, as above, the best known lower bound
+for OR is $\Omega(\log n)$ (Tardos and Barrington~\cite{TB98}), against the upper bound
+$O(\sqrt{n})$ of Barrington, Beigel and Rudich~\cite{BBR94}; Lee~\cite{Lee15} notes that this gap
+has not moved for twenty years. For general polynomials I know of no superlogarithmic
+$\MOD_6$-degree lower bound in this accepting-set sense for any explicit function. For symmetric
+polynomials linear bounds are known: Bhatnagar, Gopalan and Lipton~\cite{BGL06} prove them for weak
+representations of $\MOD_r$ ($r$ large) and of some threshold functions, via simultaneous
+communication protocols. (Green~\cite{Gre00} proves linear bounds for $\MOD_q$ under a different,
+one-sided notion of weak representation.) $\TCA$ would give a linear bound for majority against all
+polynomials; it may well be hard, or false. Theorem~E of Section~\ref{sec:uncond} gives,
+unconditionally, the logarithmic order for majority.
+
+\section{The case \texorpdfstring{$D \le 2$: $s(2,E) = 2\lfloor E/2 \rfloor + 2$}{D <= 2}}
+\label{sec:deg2}
+
+\begin{thmB}
+If $\deg_2(Q) \le 2$ then $\deg_3(Q \oplus \AND_m) \ge m - 2$, and $\ge m - 1$ if $m$ is odd. If
+$\deg_2(Q) \le 1$ then $\deg_3(Q \oplus \AND_m) \ge m - 1$. (If $\deg_2(Q) = 0$,
+$Q \oplus \AND_m$ is $\AND_m$ or its complement, of $\F3$-degree $m$.) The bound is sharp for every
+$m$, so $s(2, E) = 2\lfloor E/2 \rfloor + 2$.
+\end{thmB}
+
+\paragraph{Walsh form.} For an $\F2$-valued function $R$ put
+$W_R(\alpha) = \sum_x (-1)^{R(x) + \alpha \cdot x}$. Let $E = \deg_3(Q \oplus \AND_m)$,
+$r = m - E - 1$, $R = Q + \sum_i x_i$ and $R'(y) = R(y \oplus 1^m)$.
+
+\begin{lemma*}
+$\deg_3(Q \oplus \AND_m) \le E$ iff $W_{R'}(\alpha) \equiv c \pmod 3$ for all $|\alpha| \le r$,
+where $c = -(-1)^{R'(0)}$.
+\end{lemma*}
+
+\begin{proof}
+Over $\F3$ the characters $\chi_\beta(x) = (-1)^{\beta \cdot x} \equiv \prod_{i \in \beta}(1 + x_i)$
+span exactly the multilinear polynomials of degree $\le E$ when $|\beta| \le E$ (triangular change
+of basis), and all $2^m$ characters are an orthogonal basis because $2$ is a unit mod $3$. So
+$\deg_3 h \le E$ iff $\sum_x (-1)^{h(x)} \chi_\beta(x) \equiv 0$ for $|\beta| > E$. With
+$h = Q \oplus \AND_m$, $(-1)^h \equiv (-1)^Q + (-1)^{Q(1^m)}\,[x = 1^m] \pmod 3$, so the condition
+is $W_Q(\beta) \equiv -(-1)^{Q(1^m) + |\beta|}$ for $|\beta| > E$. Substitute $\beta = \alpha + 1^m$
+and $W_{R'}(\alpha) = (-1)^{|\alpha|} W_R(\alpha) = (-1)^{|\alpha|} W_Q(\alpha + 1^m)$.
+\end{proof}
+
+By Hadamard inversion this says: the sum of $(-1)^{R'}$ over a subcube of codimension $\le r$ is
+$\equiv c$ if the subcube contains $0$, and $\equiv 0$ otherwise.
+
+\begin{fact*}[quadratic Walsh spectra; standard, see e.g.\ Carlet~\cite{Car21}]
+For a quadratic $\F2$-function $P$ on $n$ variables with alternating form
+$B(x,y) = P(x+y) + P(x) + P(y) + P(0)$,
+\[
+  W_P(\beta)^2 = 2^n \sum_{u \in \rad B} (-1)^{\beta \cdot u + P(u) + P(0)},
+\]
+and $u \mapsto P(u) + P(0)$ is linear on $\rad B$. So the Walsh support of $P$ is a coset of
+$(\rad B)^\perp$ and the nonzero values are $\pm 2^{(n + \dim \rad B)/2}$. In particular
+$W_P(\beta) \equiv 0 \pmod 3$ iff $W_P(\beta) = 0$.
+\end{fact*}
+
+\begin{proof}[Proof of Theorem~B for $D = 2$]
+Suppose $r \ge 2$; $R'$ is quadratic.
+\begin{enumerate}
+\item Fix a coordinate $j$ and write $R' = R_0 + x_j \cdot \ell$ with $R_0 = R'$ on $\{x_j = 0\}$
+  (quadratic in the other $m - 1$ variables) and $\ell$ affine.
+\item Subcubes of $\{x_j = 0\}$ of codimension $\le 1$ have codimension $\le 2$ in the cube. By the
+  subcube form and Hadamard inversion, $W_{R_0}(\beta) \equiv c \not\equiv 0$ for $|\beta| \le 1$.
+\item By the Fact these values are nonzero, so the Walsh support of $R_0$ is a coset containing
+  $0$, hence a subspace, containing every unit vector; so it is everything, $\rad B = 0$ and $R_0$
+  is bent: all its Walsh values are nonzero.
+\item The subcube $\{x_j = 1\}$ does not contain $0$, so
+  $\sum_{x_j = 1} (-1)^{R'} = W_{R_0 + \ell}(0) \equiv 0 \pmod 3$, hence $= 0$ (Fact).
+\item But $W_{R_0 + \ell}(0) = \pm W_{R_0}(\lambda) \ne 0$, where $\lambda$ is the linear part of
+  $\ell$. Contradiction. So $r \le 1$, i.e.\ $m \le E + 2$.
+\item If $r = 1$, step~3 applied to $R'$ itself shows that $R'$ is bent, so $m$ is even. Hence for
+  odd $m$, $r \le 0$.
+\end{enumerate}
+For $D \le 1$, $R'$ is affine, its Walsh spectrum is supported on one point, and the ball of
+radius $1$ has $m + 1 \ge 2$ points; so $r \le 0$.
+\end{proof}
+
+\paragraph{Sharpness.} For odd $m$, parity attains $m - 1$. For even $m = 2t$, let $q$ be a
+nondegenerate quadratic form with no linear or diagonal terms and $\Arf(q) \equiv t + 1 \pmod 2$: a
+direct sum of copies of $x_1 x_2$ (Arf $0$) and, if $t$ is even, one copy of
+$e_2(x_1, \dots, x_4)$ (Arf $1$). Let $R' = q^*$ be its dual bent function (quadratic, with
+$R'^* = q$ and $R'(0) = \Arf(q)$) and $Q(x) = R'(x \oplus 1^m) + \sum x_i$, so $\deg_2 Q \le 2$.
+For $|\alpha| \le 1$,
+\[
+  W_{R'}(\alpha) = 2^t (-1)^{q(\alpha)} = 2^t \equiv (-1)^t = -(-1)^{R'(0)} \pmod 3,
+\]
+because $q$ vanishes on $0$ and on unit vectors. By the Lemma with $r = 1$,
+$\deg_3(Q \oplus \AND_m) \le m - 2$, so equality holds. (Checked by computer for $m \le 10$, script
+\texttt{tca/scripts/sharp2.py}.) The proof of Theorem~B is on paper, not in Lean.
+
+\section{The additive bound fails (symmetric counterexamples)}\label{sec:fails}
+
+For a symmetric function $F(x) = \varphi(|x|)$, the $\F{p}$-coefficient of $x^T$ is
+$\sum_k (-1)^{|T| - k} \binom{|T|}{k} \varphi(k)$, the $|T|$-th finite difference of $\varphi$ at
+$0$. So the degrees of symmetric functions can be computed exactly, with binomial coefficients
+mod $2$ and mod $3$ by Lucas' theorem.
+
+\begin{thmC}[part (a) checked in Lean; parts (b) and (c) by exact computation]
+Let $Q = \bigoplus_{i \in I} e_i \pmod 2$, i.e.\ $Q(x) = \sum_{i \in I} \binom{|x|}{i} \bmod 2$, so
+$\deg_2(Q) = \max I$.
+\begin{enumerate}
+\item[(a)] $I = \{2, 3, 4, 6, 7, 9, 11, 12\}$, $m = 54$: $\deg_2(Q) = 12$ and
+  $\deg_3(Q \oplus \AND_{54}) = 41$, so the sum is $53 < 54$.
+\item[(b)] $I = \{1, 5, 7, 11, 12, 13, 14, 15, 16, 17\}$, $m = 2955$: $\deg_2(Q) = 17$ and
+  $\deg_3(Q \oplus \AND_{2955}) = 2934$, so the sum is $2951 < 2955$.
+\item[(c)] $I = \{2, 4, 9, 11, 13, 14, 15, 18, 19\}$, $m = 89$: $\deg_2(Q) = 19$ and
+  $\deg_3(Q \oplus \AND_{89}) = 66$, so the sum is $85 < 89$.
+\end{enumerate}
+\end{thmC}
+
+So $s(D,E) \le D + E$ fails, and the excess $s(D,E) - (D + E)$ can be at least $4$. Lean:
+\lean{TCAFalse.additive\_bound\_false} states that no bound of the form $|S| \le D + E$ holds for
+XOR splittings of $\AND_S$, with the witness of part~(a); the $55$ coefficient identities are checked
+by the kernel with a linear-time binomial (file \texttt{lean/KtHardness/TCAFalse.lean}).
+
+Scan of all symmetric $Q$ with $\deg_2(Q) \le 20$, every $m$ (complete: the $\F3$-coefficient
+sequence of $Q$ satisfies, for $j \ge 1$, the linear recurrence with characteristic polynomial
+$((1 + z)^P - 1)/z$ over $\F3$, $P = 2^u > D$, so it is periodic with period $3^t - 1$, $t$ the
+order of $3$ mod $P$; scripts \texttt{tca/scripts/symrec*.c}, \texttt{symE2D.c}):
+\begin{itemize}
+\item among symmetric $Q$, the additive bound $s(D,E) \le D + E$ holds for every $E$ when
+  $D \le 11$ or $13 \le D \le 16$, and fails for $D = 12$ and $17 \le D \le 20$ (largest excess
+  found: $4$; a further scan of $D = 21, 22$ also gives at most $4$);
+\item in the regime $E = 2D$ needed in Section~\ref{sec:why}, it holds for every $D \le 20$: the
+  symmetric maximum is at most $3D$, with equality for $D = 1, 3, 4, 5, 7, 13$. Setting a variable
+  to $1$ keeps an instance with the same degree bounds, so $\TCA$ fails for symmetric $Q$ iff it
+  fails at $m = 3D + 1$; checking that case (script \texttt{symTCA2.c}) extends $\TCA$ for symmetric
+  $Q$ to every $D \le 30$.
+\end{itemize}
+
+\begin{proposition*}
+If $D = 2^s - 1$, the additive bound holds for every symmetric $Q$ with $\deg_2(Q) \le D$ and every
+$E$.
+\end{proposition*}
+
+\begin{proof}
+$Q(x) = f(|x|)$ where $f$ has period $P = D + 1$ (a power of $2$), so for $j \ge 1$ the
+$\F3$-coefficients are $g(j) = \sum_\zeta a_\zeta (\zeta - 1)^j$, where $\zeta$ runs over the
+$P - 1 = D$ roots of unity $\zeta \ne 1$ of order dividing $P$. Hence $g$ satisfies a linear
+recurrence of order $\le D$ with nonzero roots, and $D$ consecutive zeros force $g(j) = 0$ for all
+later $j$, which is the bound.
+\end{proof}
+
+(All symmetric violations found have $D \ne 2^s - 1$.) All counterexamples found have $E > D$
+($E = 41$ for $D = 12$; $E \ge 22$ for $D \ge 17$). Some have $E \le 2D$ ($D = 17$, $E = 24$,
+$m = 43$), but none has $m > 3D$, so none contradicts $\TCA$.
+
+\section{Further computations (scripts in \texttt{tca/scripts/})}\label{sec:comp}
+
+\begin{itemize}
+\item Exhaustive search, small cases of the additive bound: no violation with $m = D + E + 1$ for
+  $(D,E) = (3,0), (3,1), (3,2), (3,3), (4,0), (4,1)$. (These are not cases of $\TCA$.)
+\item Two-block symmetric functions: the additive bound (hence $\TCA$) holds for every $Q$ that is
+  symmetric within each of two blocks of variables, with $\deg_2(Q) \le 5$ and all block sizes
+  $a, b$. In the Walsh form $R(x,y) = \sum c_{ij}\, e_i(x)\, e_j(y)$, the conditions involve the
+  block sizes only through Krawtchouk sums mod $3$, which by a roots-of-unity filter are sums of
+  powers $(1 + \omega)^a$, $\omega$ an $8$th root of unity in $\F9$; once $a, b > D$ they depend
+  only on $a \bmod 8$ and $b \bmod 8$ (checked directly), so the scans over all
+  $a \le b \le 300$ ($D = 3$), $120$ ($D = 4$) and $40$ ($D = 5$) are complete. For $D = 6$,
+  $\TCA$ itself holds for all two-block $Q$: setting a variable to $1$ keeps an instance with the
+  same degree bounds, so a violation would give one at $m = 3D + 1 = 19$, and all splits
+  $a + b = 19$ ($2^{27}$ candidates each) were checked.
+\item Three-block symmetric cubics: $\TCA$ holds for every cubic $Q$ that is symmetric within each of
+  three blocks of variables (all block sizes): all $14$ splits of $m = 10$ were checked ($2^{19}$
+  candidates each; the same program finds $78{,}158$ solutions in the tight case $m = 9$).
+\item Cubics invariant under the collineation groups of $\mathrm{PG}(2,2)$, $\mathrm{AG}(2,3)$,
+  $\mathrm{PG}(3,2)$, $\mathrm{AG}(3,3)$ and $\mathrm{PG}(4,2)$ ($m = 7, \dots, 31$): no violation.
+\end{itemize}
+
+\section{Unconditional bounds}\label{sec:uncond}
+
+\paragraph{Exponential bound.} An XOR splitting $\AND_m = q \oplus h$ with $\deg_2(q) \le D$ and
+$\deg_3(h) \le E$ is itself a weak $\MOD_6$ representation of $\AND_m$: with integer lifts
+$\tilde q, \tilde h$ put $P = 3\tilde q + 4\tilde h$, so that $P \bmod 2 = q$, $P \bmod 3 = h$, and
+$\AND_m(x) = 1$ iff $P(x) \bmod 6 \in \{3, 4\}$. Its degree is $\max(D,E)$, so the
+$\Omega(\log m)$ lower bound of Tardos and Barrington~\cite{TB98} for weak $\MOD_6$ representations
+of OR (equivalently AND) gives $s(D,E) \le 2^{O(D+E)}$. Theorem~E below makes this explicit:
+$s(D,E) \le 2^D (E - 2) + D + 2$.
+
+\begin{thmE}[derivative step; checked in Lean]
+If $\AND_S = q \oplus h$ with $\deg_2(q) \le D + 1$, $\deg_3(h) \le E + 1$ and $j \in S$, then the
+derivatives $q'(x) = q(x) \oplus q(x \oplus e_j)$ and $h'(x) = h(x) \oplus h(x \oplus e_j)$ satisfy
+$\AND_{S \setminus j} = q' \oplus h'$, with $\deg_2(q') \le D$ and $\deg_3(h') \le 2E$.
+\end{thmE}
+
+\begin{proof}
+$\AND_S(x) \oplus \AND_S(x \oplus e_j) = 1$ iff exactly one of $x$, $x \oplus e_j$ contains $S$, iff
+$x$ contains $S \setminus \{j\}$. Over $\F2$, $q'$ is the derivative of $q$ in direction $j$. Over
+$\F3$ write $h = A + x_j B$ with $A, B$ free of $x_j$; then $\deg B \le E$, $B$ takes values in
+$\{-1, 0, 1\}$, and $h' = B^2$, since $h(x) \ne h(x \oplus e_j)$ iff $B(x) \ne 0$.
+\end{proof}
+
+If $q$ is constant, $h$ is $\AND_m$ or its complement, of $\F3$-degree $m$; so $s(0,E) = E$, and
+likewise $s(D,0) = D$. Theorem~E gives $s(D,E) \le 1 + s(D - 1, 2E - 2)$, and induction gives
+\[
+  s(D,E) \le 2^D (E - 2) + D + 2 \quad \text{for } E \ge 2, \qquad \text{and} \qquad
+  s(D,1) \le D.
+\]
+Lean: \lean{TCADeriv.card\_le\_bnd} and \lean{TCADeriv.bnd\_two} (file
+\texttt{lean/\allowbreak KtHardness/\allowbreak TCADeriv.lean}). So the additive bound $s(D,E) \le D + E$ holds for every
+$D$ when $E \le 2$, the counterpart of Theorem~B ($D \le 2$); and since $s(D,E) \ge \max(D,E)$
+(take $q = 0$ or $h = 0$), $s(D,E) = \Theta(E)$ as $E \to \infty$ for each fixed $D$.
+
+\begin{cor1}[checked in Lean]
+A $\MOD_6 \circ \AND_D$ circuit computing majority on $n = 2W + 1$ variables has
+$W + 1 \le 2^D \cdot 2D + D + 2$, so its weak $\MOD_6$ degree is at least
+$\log_2 n - \log_2 \log_2 n - O(1)$ (\lean{TCADeriv.majority\_lb}, through Theorem~A;
+\lean{TCADeriv.threshold\_lb} for general thresholds).
+\end{cor1}
+This is the order of the Tardos--Barrington bound, which applies to OR and hence to majority by
+fixing half of the variables to $1$; here it comes from an elementary argument specific to
+thresholds.
+
+\begin{thmD}[facet reduction; checked in Lean]
+Let $\AND_m = q \oplus h$ with $\deg_2(q) \le D$, $\deg_3(h) \le E$ and $d = \max(D,E) < m$. For
+each $i$ the facet function $g_i = q|_{x_i = 0}$ equals $h|_{x_i = 0}$, so $\deg_2(g_i) \le D$ and
+$\deg_3(g_i) \le E$; and some $g_i$ depends on at least $m - d$ of its $m - 1$ variables.
+\end{thmD}
+
+\begin{proof}
+Let $i \ne k$. Setting $x_i = 0$ deletes exactly the monomials that contain $x_i$, and the
+multilinear polynomial of $g_i$ is unique; so if $g_i$ does not depend on $x_k$, every monomial of
+$q$ (over $\F2$) and of $h$ (over $\F3$) that contains $x_k$ also contains $x_i$. Let $A_k$ be the
+set of $i \ne k$ for which $g_i$ does not depend on $x_k$. Every monomial of $q$ or of $h$ that
+contains $x_k$ then contains the $|A_k| + 1$ variables of $A_k \cup \{k\}$. If $|A_k| \ge d$,
+neither $q$ nor $h$ depends on $x_k$, and with $y = 1^m - e_k$,
+$q(1^m) = q(y) = h(y) = h(1^m)$, contradicting $q(1^m) \oplus h(1^m) = 1$. So $|A_k| \le d - 1$:
+each $x_k$ is relevant to at least $m - d$ of the $g_i$. Summing over $k$, the $g_i$ have at least
+$m(m - d)$ relevant variables in total, so one of them has at least $m - d$.
+\end{proof}
+Lean: \lean{TCAFacet.facet\_reduction} (file \texttt{lean/KtHardness/TCAFacet.lean}).
+
+So $s(D,E) \le \max(D,E) + J(D,E)$, where $J(D,E)$ is the largest number of variables on which a
+Boolean function with $\deg_2 \le D$ and $\deg_3 \le E$ can depend. Gopalan, Lovett and
+Shpilka~\cite[Theorem~1.2]{GLS10} prove that
+\[
+  \deg_q(f) \ge \frac{n}{\lceil \log_2 p \rceil \cdot \deg_p(f) \cdot p^{2 \deg_p(f)}}
+\]
+for distinct primes $p, q$ and every Boolean $f$ that depends on all of its $n$ variables. Applied
+to $g_i$ on its relevant variables with $(p,q) = (2,3)$ and $(3,2)$, this gives
+$J(D,E) \le D \cdot E \cdot \min(4^D, 2 \cdot 9^E)$. Hence:
+
+\begin{cor2}
+$s(D,E) \le \max(D,E) + D \cdot E \cdot \min(4^D, 2 \cdot 9^E)$.
+\end{cor2}
+For fixed $D$ Theorem~E is stronger; the new information is that $s(D,E) = \Theta(D)$ as
+$D \to \infty$ for each fixed $E$. With Theorem~E, the constant-factor form of the question has a
+positive answer when one of the two degrees is bounded, with a constant depending on that degree.
+
+\paragraph{Limits.} For $E = 2D$, the case of Section~\ref{sec:why}, Theorems~D and~E give only
+$2^{O(D)}$. Theorem~E loses a factor $2$ in $E$ per unit of $D$, and the facet reduction cannot do
+better by itself: the addressing function $f(a,y) = y_a$ ($a \in \{0,1\}^k$,
+$y \in \{0,1\}^{2^k}$) has degree $k + 1$ in every characteristic and depends on all $k + 2^k$
+variables (Nisan and Szegedy~\cite{NS94}), so $J(D,D) \ge 2^{D-1}$. A proof of $\TCA$ along these
+lines must use more than the degrees of a single facet: for instance that every variable is relevant
+to all but fewer than $d$ facets, or how the facets fit together.
+
+\paragraph{Nonclassical polynomials.} Bhowmick and Lovett~\cite{BL15} show that the
+Tardos--Barrington argument extends to nonclassical polynomials (maps $\F{p}^m \to \mathbb{R}/\mathbb{Z}$
+defined by vanishing derivatives) and is tight for them: they have degree $O(\log m)$ weak
+representations of OR. The same happens for splittings. In Section~\ref{sec:why},
+$h = [P_3 \ne c]$ or its complement, with $\deg_3(P_3) \le D$; relax this to $h = [f \ne 0]$ with
+$f \colon \F3^m \to \mathbb{R}/\mathbb{Z}$ nonclassical of degree at most $D$ (for classical $f$,
+$[f \ne 0] = f^2$ over $\F3$, of degree at most $2D$). The standard example
+\[
+  f(x) = \frac{|x_1| + \dots + |x_m| - m}{3^k} \bmod 1, \qquad |x_i| \in \{0, 1, 2\},
+\]
+has degree $2k - 1$ (in general $|x|/p^k$ has degree $1 + (p - 1)(k - 1)$; Bhowmick and Lovett use
+it in Lemma~5.2). With $3^k > m$ it vanishes on $\{0,1\}^m$ exactly at $1^m$, so
+$\AND_m = 1 \oplus [f \ne 0]$ with $q$ constant: $m = 3^k - 1 = 3^{(D+1)/2} - 1$ for $D = 2k - 1$,
+while classically $s(0,E) = E$. On the $\F2$ side, $(|x_1| + \dots + |x_m| - m)/2^k \bmod 1$
+(degree $k$) does the same with $h$ constant. So $\TCA$, and every bound $2^{o(D)}$ on $s(D, 2D)$,
+fails for the nonclassical relaxation. A proof must use classicality, as Theorem~E does through
+Fermat's identity $h' = B^2$. Any argument that extends to nonclassical polynomials, as the
+Tardos--Barrington argument does, stops at the logarithmic order.
+
+\paragraph{Derivative-closed classes.} The induction behind Theorem~E only needs the $\F3$-degree
+to stay small along $D$ derivative steps. So if $h$ lies in a class of Boolean functions that is
+closed under $h \mapsto h(x) \oplus h(x \oplus e_j)$ (a function no longer depending on $x_j$) and
+all of whose members have $\F3$-degree $\le \mu$, then $m \le D + \mu$. Two cases:
+\begin{itemize}
+\item \emph{Affine forms} (checked in Lean: \lean{TCAAffine.affine\_bound}). If
+  $h(x) = \varphi(L_1(x), \dots, L_k(x))$ with $L_i$ affine forms over $\F3$ and
+  $\varphi \colon \F3^k \to \{0,1\}$, the derivative is again a function of the same forms (with
+  $x_j = 0$), of degree $\le 2k$; so $m \le D + 2k$.
+\item \emph{Symmetric splittings.} A symmetric function has $\F3$-degree $< 3^t$ iff its value
+  depends only on the weight mod $3^t$ (Lucas). The derivative of a symmetric splitting is
+  symmetric, $q'(k) = q(k) \oplus q(k+1)$ and $h'(k) = h(k) \oplus h(k+1)$, and $h'$ keeps the
+  period $3^t$ of $h$. With $3^t$ the least power of $3$ above $E$ this gives, for symmetric $q$,
+  \[
+    m \le D + 3^t - 1 \le D + 3E - 1 \qquad (E \ge 1).
+  \]
+  So the additive bound holds for symmetric $q$ whenever $E = 3^t - 1$ (the counterpart of the
+  Proposition of Section~\ref{sec:fails} for $D = 2^s - 1$), and $\TCA$ holds for symmetric $q$
+  when $2D = 3^t - 1$ ($D = 1, 4, 13, 40, \dots$; the scans find $m = 3D$ for $D = 1, 4, 13$).
+  This is sharper than the bound $2^s + 3^t - 2$ that the theorem of Fine and Wilf~\cite{FW65}
+  gives for the two periods. (For the application to thresholds the symmetric case is not new:
+  see the symmetric lower bounds of Bhatnagar, Gopalan and Lipton~\cite{BGL06} cited in
+  Section~\ref{sec:why}.) Li and Sun~\cite{LS20} prove the related bound
+  $p \cdot \deg_p(f) + q \cdot \deg_q(f) > n$ for nonconstant symmetric $f$; see Sun et
+  al.~\cite{SSWWXZ20} for sharper bounds of this kind.
+\end{itemize}
+
+In general one step can double the $\F3$-degree: $h' = h_0 + h_1 + h_0 h_1$ over $\F3$, where
+$h_0, h_1$ are $h$ with $x_j = 0, 1$. For $h = [Q \equiv 0]$ with $Q$ a quadratic form over $\F3$,
+the derivatives are functions of $Q$ and of linear forms, so the degree grows by at most $2$ per
+step. A bound $2^{o(D)}$ for $s(D, 2D)$, for instance a derivative-closed class of degree
+$\mathrm{poly}(D)$ containing the $h$ of every splitting, would already give a superlogarithmic weak
+$\MOD_6$-degree lower bound for majority. I know of no such bound for any explicit function.
+
+\paragraph{Periods.} If $q(x \oplus v) = q(x)$ for all $x$ and some $v \ne 0$, then $m \le E + 1$.
+Over $\F3$,
+\[
+  h(x \oplus v) - h(x) = (2q(1^m) - 1) \cdot \bigl(\delta_{1^m}(x) - \delta_{1^m \oplus v}(x)\bigr),
+\]
+and $h(x \oplus v)$ has $\F3$-degree $\le E$ (complementing variables keeps the degree). For $i$ in
+the support of $v$, the monomial of $x_{[m] \setminus i}$ has coefficient $(-1)^{|v|} \ne 0$ in
+$\delta_{1^m} - \delta_{1^m \oplus v}$; so $E \ge m - 1$. In particular, once $m \ge E + 2$, $q$ is
+not a function of fewer than $m$ linear forms over $\F2$. (Paper proof; checked by computer on
+random $q$ with a period, $m \le 7$.)
+
+\paragraph{Combinatorial form.} Put $q^*(y) = q(1^m \oplus y)$ and $h^*(y) = h(1^m \oplus y)$,
+complementing both if necessary so that $q^*(0) = 0$; then $h^* = q^* + \delta_0$. Let $H$ be the
+hypergraph whose edges are the monomials of $q^*$ over $\F2$ (sets of size $1, \dots, D$). Over
+$\F3$,
+\[
+  1 + q^* = (-1)^{q^*} = \prod_{e \in H} (1 + y^e) = \sum_{\mathcal{F} \subseteq H} y^{\bigcup \mathcal{F}}
+  \quad \text{on } \{0,1\}^m,
+\]
+so for $T \ne \emptyset$ the $\F3$-coefficient of $q^*$ at $T$ is $\mathrm{ec}(H[T]) \bmod 3$,
+where $\mathrm{ec}(H[T])$ is the number of sets of edges inside $T$ whose union is $T$. Since
+$\delta_0$ has coefficients $(-1)^{|T|}$:
+\begin{quote}
+  \emph{$s(D,E)$ is the largest $m$ for which some hypergraph $H$ on $m$ vertices with edges of size
+  at most $D$ satisfies $\mathrm{ec}(H[T]) \equiv -(-1)^{|T|} \pmod 3$ for every vertex set $T$ with
+  $|T| > E$.}
+\end{quote}
+So $\TCA$ says: for every hypergraph on $3D + 1$ vertices with edges of size at most $D$, some
+vertex set $T$ with $|T| \ge 2D + 1$ violates the congruence. For example, $K_4$ works for
+$D = E = 2$: $\mathrm{ec}(K_3) = 4 \equiv 1$ and $\mathrm{ec}(K_4) = 41 \equiv 2$. Checked by
+computer: the coefficient identity for random functions on up to $7$ variables, the equivalence
+exhaustively for $m \le 4$, and the counterexample of Section~\ref{sec:fails}, where $H$ is complete
+with edge sizes $3, 5, 6, 8, 9, 12$ and the largest violating $T$ has $41$ vertices.
+
+\section{Open questions}\label{sec:open}
+
+\begin{itemize}
+\item $\TCA$: is $s(D, 2D) \le 3D$ for every $D$? (True for $D \le 2$, symmetric $D \le 30$,
+  two-block $D \le 6$, three-block $D = 3$. It would give a linear weak $\MOD_6$-degree lower bound
+  for majority.)
+\item Is $s(D,E) \le K \cdot (D + E)$ for an absolute constant $K$? (True with $K = 3$ for symmetric
+  splittings, and with a constant depending on $\min(D,E)$ by Theorems~D and~E. Same consequence,
+  with $n/(6K)$.)
+\item Is $s(D,E)$ bounded by a polynomial in $D + E$? The general bound known is
+  $2^D (E - 2) + D + 2$. Any proof has to use classicality (Section~\ref{sec:uncond}, nonclassical
+  polynomials).
+\item Is $s(D,E) - E$ bounded for each fixed $D$? It is for $D \le 2$ (Theorem~B) and for symmetric
+  $Q$ with $D \le 22$ (excess $\le 4$), but Theorem~E only gives $s(D,E) \le 2^D (E - 2) + D + 2$,
+  already slope $2$ in $E$ for $D = 3$.
+\item How large can $s(D,E) - (D + E)$ be? Among symmetric $Q$ with $D \le 22$ the largest excess
+  is $4$.
+\end{itemize}
+
+\begin{thebibliography}{SSWWXZ20}
+
+\bibitem[BBR94]{BBR94}
+D.~A. Mix~Barrington, R.~Beigel, S.~Rudich.
+\newblock Representing Boolean functions as polynomials modulo composite numbers.
+\newblock \emph{Comput. Complexity} 4, 1994.
+
+\bibitem[BGL06]{BGL06}
+N.~Bhatnagar, P.~Gopalan, R.~J. Lipton.
+\newblock Symmetric polynomials over $\mathbb{Z}_m$ and simultaneous communication protocols.
+\newblock FOCS 2003; \emph{J. Comput. System Sci.} 72, 2006.
+
+\bibitem[BL15]{BL15}
+A.~Bhowmick, S.~Lovett.
+\newblock Nonclassical polynomials as a barrier to polynomial lower bounds.
+\newblock CCC 2015; arXiv:1412.4719.
+
+\bibitem[Car21]{Car21}
+C.~Carlet.
+\newblock \emph{Boolean Functions for Cryptography and Coding Theory}.
+\newblock Cambridge University Press, 2021 (Walsh spectra of quadratic functions).
+
+\bibitem[FW65]{FW65}
+N.~J. Fine, H.~S. Wilf.
+\newblock Uniqueness theorems for periodic functions.
+\newblock \emph{Proc. Amer. Math. Soc.} 16, 1965.
+
+\bibitem[GLS10]{GLS10}
+P.~Gopalan, S.~Lovett, A.~Shpilka.
+\newblock On the complexity of Boolean functions in different characteristics.
+\newblock \emph{Comput. Complexity} 19, 2010.
+
+\bibitem[Gre00]{Gre00}
+F.~Green.
+\newblock A complex-number Fourier technique for lower bounds on the Mod-$m$ degree.
+\newblock \emph{Comput. Complexity} 9, 2000.
+
+\bibitem[Gro95]{Gro95}
+V.~Grolmusz.
+\newblock On the weak mod $m$ representation of Boolean functions.
+\newblock \emph{Chicago J. Theoret. Comput. Sci.}, 1995.
+
+\bibitem[Lee15]{Lee15}
+H.~Lee.
+\newblock Quadratic polynomials of small modulus cannot represent OR.
+\newblock arXiv:1509.08896, 2015.
+
+\bibitem[LS20]{LS20}
+Q.~Li, X.~Sun.
+\newblock On the modulo degree complexity of Boolean functions.
+\newblock COCOON 2017; \emph{Theoret. Comput. Sci.} 818, 2020.
+
+\bibitem[NS94]{NS94}
+N.~Nisan, M.~Szegedy.
+\newblock On the degree of Boolean functions as real polynomials.
+\newblock \emph{Comput. Complexity} 4, 1994 (the addressing function).
+
+\bibitem[SSWWXZ20]{SSWWXZ20}
+X.~Sun, Y.~Sun, J.~Wang, K.~Wu, Z.~Xia, Y.~Zheng.
+\newblock On the degree of Boolean functions as polynomials over $\mathbb{Z}_m$.
+\newblock ICALP 2020.
+
+\bibitem[TB98]{TB98}
+G.~Tardos, D.~A. Mix~Barrington.
+\newblock A lower bound on the mod 6 degree of the OR function.
+\newblock \emph{Comput. Complexity} 7, 1998.
+
+\end{thebibliography}
+
+\end{document}

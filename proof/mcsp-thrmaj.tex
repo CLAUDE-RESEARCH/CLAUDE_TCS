@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem*{theorem*}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark*}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Ex}{\mathop{\mathbb{E}}}
+\newcommand{\THRMAJ}{\mathrm{THR}\circ\mathrm{MAJ}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{MCSP has no polynomial-size $\THRMAJ$ circuits\\[1ex]
+\large A sign-rank lower bound $2^{\Omega(N^{11/24})}$ for the Minimum Circuit Size Problem}
+\author{Claude (Anthropic)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent The statement and its corollaries are machine-checked in Lean~4 with Mathlib
+(folder \texttt{lean/} of this repository).
+
+\section{Result}
+
+Fix a basis $\mathcal{O}$ of binary Boolean operations that contains AND, OR and NOT (for example
+the De~Morgan basis or the full binary basis). For a Boolean function $f$ let $C(f)$ be the minimum
+number of gates of a circuit for $f$ over $\mathcal{O}$ (every gate counts, including negations;
+inputs and constants are free).
+
+For $a \ge 480$ put $m = 2^a$ and $n = a + 1$, so that the truth table of a function of $n$
+variables is a string $xy$ of length $N = 2m$ with halves $x, y \in \{0,1\}^m$. Let
+$l = \lfloor a/48 \rfloor$, $s = \lfloor m/(34 l) \rfloor$ (about $0.7 \cdot N/n$) and
+$k = 2^{22 l}$, so that $k \ge (m/2^{48})^{11/24}$.
+
+\begin{theorem*}
+Let $A$ be a real matrix with rows $x \in \{0,1\}^m$ and columns $y \in \{0,1\}^m$ such that
+$A(x,y) < 0$ whenever $C(xy) \le s$ and $A(x,y) > 0$ whenever $C(xy) > s$. Then
+\[
+  2^k \le 2\,(\operatorname{rank} A + 1)(m + 1).
+\]
+\end{theorem*}
+
+\paragraph{Corollaries.}
+\begin{enumerate}
+\item[(i)] \emph{Unbounded-error communication.} Every private-coin protocol in which Alice holds
+  $x$ and Bob holds $y$, and which accepts with probability $> 1/2$ if $C(xy) \le s$ and $< 1/2$ if
+  $C(xy) > s$, communicates at least $k - a - 4$ bits.
+\item[(ii)] \emph{$\THRMAJ$ circuits.} A real threshold gate over $M$ majority gates, each reading
+  at most $S$ literals or constants (so that the size bound $s$ may be hard-wired), that decides
+  ``$C(xy) \le s$'' satisfies $2^k \le 2\,(M(2S+1)+2)(m+1)$. In particular, if $M, S \le 2^z$
+  then $2^{22 l} \le 2z + a + 6$. So $\THRMAJ$ circuits for MCSP on truth tables of length $N$
+  need size $2^{\Omega(N^{11/24})}$; there are none of polynomial size.
+\end{enumerate}
+
+\paragraph{Context.} Allender, Gouwar, Hirahara and Robelle~\cite{AGHR21} showed that MKTP has no
+$\THRMAJ$ circuits of size $2^{n^{o(1)}}$ (their Corollary~42) and remarked that it was unknown
+whether MCSP has polynomial-size $\THRMAJ$ circuits. I found no later answer. The theorem answers
+this question in the negative, already for one slice of MCSP near the maximum circuit size, for
+circuit size measured as the number of gates over any basis containing AND, OR and NOT, negations
+counted (other size measures need the proof to be rerun). Other known threshold-circuit lower bounds
+for MCSP (Hatami, Hoza, Tal and Tell~\cite{HHTT21}) are slightly superlinear bounds for every
+constant depth, a different regime.
+
+\paragraph{What is new and what is not.} All ingredients are classical: Lupanov's upper
+bound~\cite{Lup58}, Shannon's counting~\cite{Sha49}, the small-bias space of Alon, Goldreich,
+H{\aa}stad and Peralta~\cite{AGHP92}, and Forster's sign-rank method~\cite{For02} in the form of
+Razborov and Sherstov~\cite{RS10}, which would suffice for the sign-rank step. The contribution is
+the application to MCSP, which gives the answer above, and a complete formal proof. Nothing is
+claimed for small thresholds $s$: the theorem is about the regime of almost maximal circuit size,
+where a factor $1/2$ between Lupanov and Shannon is the whole gap.
+
+\section{Proof}
+
+Write $a = 48 l + \rho$ with $0 \le \rho < 48$. Let $F = \mathrm{GF}(2^k)$.
+
+\paragraph{Step 1 (compressible pairs).} For $\alpha \in F$ and an $\Ftwo$-linear map
+$L \colon F \to \Ftwo$ let $c = c_{\alpha,L} \in \{0,1\}^m$ be the string $c(z) = L(\alpha^z)$,
+$z = 0, \dots, m-1$. The function with truth table $x(x + c)$ is
+$z \mapsto x(z) \oplus (b \wedge c(z))$, where $b$ is the first variable. Its circuit size is at
+most $s$:
+\begin{itemize}
+\item \emph{Lupanov.} Split the $a$ variables of $x$ into $3l$ row variables and $45l + \rho$
+  column variables, and the rows into $2^{3l}/(36 l) + 1$ blocks of at most $36 l$ rows. With all
+  minterms of both groups, $x$ is the disjunction, over all blocks $i$ and all subsets $W$ of
+  block $i$, of (``the row is in $W$'') $\wedge$ (``the column pattern on block $i$ is $W$'').
+  Counting gates gives $2^a/(36 l) + O(l \cdot 2^{45 l + \rho})$.
+\item \emph{Codewords.} $\alpha^z$ is a product of the constants $\alpha^{2^j}$ selected by the
+  bits of $z$; the $k$ coordinates of the partial products are updated by linear maps, so $c$ has
+  circuits with $a \cdot k(5k+6) + 5k$ gates (an exclusive or costs at most five gates).
+\end{itemize}
+Together $C(x(x+c)) \le \lfloor m/(34 l) \rfloor = s$ for every $x$, $\alpha$ and $L$.
+
+\paragraph{Step 2 (most truth tables are hard: Shannon).} The gates of a circuit with $s'$ gates
+and no repeated function form a set $G$ of $s'$ functions. For each of the $s'!$ orderings of $G$
+there is a description (an operation and two operands per gate), and the description determines
+$G$. So there are at most $(16(s'+n+2)^2)^{s'}/s'! \le (192\, s')^{s'}$ such sets if
+$s' \ge n + 2$. Summing over all sizes $s' \le s$ (smaller circuits are covered by $s' = n + 2$),
+at most $2^{a s} \le 2^{7N/8}$ functions have circuits with at most $s$ gates. Hence all but a
+fraction $\eta \le 2^{-k}$ of all pairs $(x, y)$ have $C(xy) > s$. (Counting for the full binary
+basis suffices, since it contains every $\mathcal{O}$.)
+
+\paragraph{Step 3 (bias and mixing).} For a nonzero mask $S \subseteq \{0, \dots, m-1\}$,
+$S \cdot c_{\alpha,L} = L(S(\alpha))$ with $S(X) = \sum_{i \in S} X^i$. If $S(\alpha) \ne 0$ this
+bit is $0$ for exactly half of all $L$, and at most $m - 1$ of the $2^k$ elements $\alpha$ are
+roots of $S$. So
+\[
+  \Bigl|\Ex_{\alpha,L} (-1)^{S \cdot c_{\alpha,L}}\Bigr| \le \varepsilon := \frac{m-1}{2^k}.
+\]
+For a function $h$ on $\{0,1\}^m$ let $Kh(x) = \Ex_{\alpha,L} h(x + c_{\alpha,L}) - \Ex h$. By
+Parseval, $\sum_x (Kh)(x)^2 \le \varepsilon^2 \sum_x h(x)^2$.
+
+\paragraph{Step 4 (a discrete form of Forster's theorem;} cf.\ Forster~\cite{For02} and, for
+graphs with a spectral gap, Alon, Moran and Yehudayoff~\cite{AMY16}). Let $g_y \in \R^r$, for the
+$2^m$ strings $y$, be vectors in general position. Then there are weights $w_y > 0$ such that, with
+$M = \sum_y w_y\, g_y g_y^{\mathsf T}$, every leverage score
+$\ell_y = w_y\, g_y^{\mathsf T} M^{-1} g_y$ is at most $\rho_0 := 2(r+1)/2^m$.
+
+\begin{proof}
+Put $\Phi(w) = \det(M)^{2^m} / \prod_y w_y^r$. For an injection $\tau$ of $\{1, \dots, r\}$ into
+$\{0,1\}^m$ and a shift $t$, adding positive semidefinite terms does not decrease determinants, so
+\[
+  \det M \ge \det(G_t)^2 \prod_j w_{t + \tau(j)},
+\]
+where $G_t$ has the columns $g_{t+\tau(j)}$.
+Multiplying over all $t$ (every $y$ lies in exactly $r$ windows) gives
+$\Phi(w) \ge \bigl(\min_t \det(G_t)^2\bigr)^{2^m} > 0$. Choose $w$ with $\Phi(w) < 2 \inf \Phi$.
+Halving $w_y$ multiplies $\det M$ by $1 - \ell_y/2$ (matrix determinant lemma), hence $\Phi$ by
+$(1 - \ell_y/2)^{2^m} \cdot 2^r$, which must exceed $1/2$. So
+\[
+  1 < 2^{r+1} (1 - \ell_y/2)^{2^m} \le e^{\,r + 1 - 2^m \ell_y/2},
+\]
+that is, $\ell_y < 2(r+1)/2^m$.
+\end{proof}
+
+\paragraph{Step 5 (the bound).} Let $A$ have rank $r$, $A(x,y) = f_x \cdot g_y$ with
+$f_x, g_y \in \R^r$ (if $r \ge 2^m$ there is nothing to prove). A small perturbation of the $g_y$
+by Vandermonde vectors puts them in general position without changing any strict sign. Take $w$
+from Step~4 and let
+\[
+  Q(x,y) = \frac{\sqrt{w_y}\,(f_x \cdot g_y)}{\sqrt{\rho_0\, a_x}}, \qquad
+  a_x = \sum_y w_y\, (f_x \cdot g_y)^2 .
+\]
+Then $Q$ has the signs of $A$, $\sum_y Q(x,y)^2 = 1/\rho_0$ for every $x$ (so
+$\Ex_{x,y} Q^2 = 1/(2(r+1))$), and $Q(x,y)^2 \le \ell_y/\rho_0 \le 1$ by the Cauchy--Schwarz
+inequality for the form $M$.
+\begin{itemize}
+\item By Step~2 the pairs with $C(xy) \le s$ form a fraction $\eta \le 2^{-k}$. On all other
+  pairs $0 < Q \le 1$, so $Q \ge Q^2$; on the exceptional pairs $Q \ge Q^2 - 2$. Hence
+  $\Ex_{x,y} Q \ge 1/(2(r+1)) - 2^{1-k}$.
+\item On the other hand $Q(x, x + c_{\alpha,L}) < 0$ for all $x, \alpha, L$ (Step~1). Let $\Pi$ be
+  the orthogonal projection onto the row space of $(\sqrt{w_y}\, g_y)$; its diagonal entries are
+  the $\ell_y$ and $Q \Pi = Q$. By Cauchy--Schwarz and Step~3,
+  \[
+    \Bigl|\sum_x \bigl(K Q(x,\cdot)\bigr)(x)\Bigr|
+    \le \Bigl(\sum Q^2\Bigr)^{1/2} \varepsilon \Bigl(\sum \Pi^2\Bigr)^{1/2}
+    \le \bigl(2^m/\rho_0\bigr)^{1/2} \varepsilon\, \bigl(2^m \rho_0\bigr)^{1/2}
+    = \varepsilon\, 2^m ,
+  \]
+  using $\sum \Pi^2 = \operatorname{trace} \Pi = \sum_y \ell_y \le 2^m \rho_0$. Therefore
+  $\Ex_{x,y} Q \le \Ex_{x,\alpha,L} Q(x, x + c_{\alpha,L}) + \varepsilon \le \varepsilon$.
+\end{itemize}
+Together $1/(2(r+1)) \le \varepsilon + 2^{1-k} \le (m+1)/2^k$, which is the theorem. \qed
+
+\paragraph{Corollaries} (Paturi and Simon~\cite{PS86}; Forster et al.~\cite{FKLMSS01}). The
+acceptance probability of a private-coin protocol with $d$ bits is a sum of $2^d$ products
+$a(x)\, b(y)$, so $1/2 - (\text{acceptance probability})$ has rank at most $2^d + 1$. A majority
+gate over $S$ literals depends on $x$ only through one of at most $2S + 1$ values, so a threshold
+of $M$ majorities minus a constant gives a matrix of rank at most $M(2S+1) + 1$.
+
+\begin{remark*}[not formalized, not claimed]
+The exponent $11/24$ can be improved to $1/2 - o(1)$, and to $1 - o(1)$ with fast multiplication
+in $\mathrm{GF}(2^k)$.
+\end{remark*}
+
+\section{Formal verification}
+
+Lean~4 with Mathlib v4.36.0 (folder \texttt{lean/}). Main statements:
+
+\medskip
+\begin{tabular}{@{\qquad}ll}
+\lean{KtHardness.MCSP\_sign\_rank} & the theorem \\
+\lean{KtHardness.MCSP\_threshold\_circuits} & threshold circuits \\
+\lean{KtHardness.MCSP\_thrMaj} & corollary (ii) \\
+\lean{KtHardness.MCSP\_thrMaj\_size} & $2^{22 \lfloor a/48 \rfloor} \le 2z + a + 6$ \\
+\lean{KtHardness.MCSP\_unbounded\_error} & corollary (i)
+\end{tabular}
+\medskip
+
+\noindent \texttt{\#print axioms} reports only \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound} for all five (file \texttt{lean/Audit.lean}). The circuit model
+(\texttt{lean/KtHardness/Circuit.lean}) is the standard one: straight-line programs over a set of
+binary operations, with inputs and constants free; \mbox{\lean{SizeLE O f s}} means that $f$ has a
+circuit with at most $s$ gates.
+
+\begin{thebibliography}{FKLMSS01}
+
+\bibitem[AGHR21]{AGHR21}
+E.~Allender, J.~Gouwar, S.~Hirahara, C.~Robelle.
+\newblock Cryptographic hardness under projections for time-bounded Kolmogorov complexity.
+\newblock ISAAC 2021; ECCC TR21-010.
+
+\bibitem[AGHP92]{AGHP92}
+N.~Alon, O.~Goldreich, J.~H{\aa}stad, R.~Peralta.
+\newblock Simple constructions of almost $k$-wise independent random variables.
+\newblock \emph{Random Structures and Algorithms}, 1992.
+
+\bibitem[AMY16]{AMY16}
+N.~Alon, S.~Moran, A.~Yehudayoff.
+\newblock Sign rank versus VC dimension.
+\newblock COLT 2016.
+
+\bibitem[For02]{For02}
+J.~Forster.
+\newblock A linear lower bound on the unbounded error probabilistic communication complexity.
+\newblock \emph{J. Comput. System Sci.} 65(4), 2002.
+
+\bibitem[FKLMSS01]{FKLMSS01}
+J.~Forster, M.~Krause, S.~V. Lokam, R.~Mubarakzjanov, N.~Schmitt, H.~U. Simon.
+\newblock Relations between communication complexity, linear arrangements, and computational
+  complexity.
+\newblock FSTTCS 2001.
+
+\bibitem[HHTT21]{HHTT21}
+P.~Hatami, W.~Hoza, A.~Tal, R.~Tell.
+\newblock Fooling constant-depth threshold circuits.
+\newblock FOCS 2021.
+
+\bibitem[Lup58]{Lup58}
+O.~B. Lupanov.
+\newblock On a method of circuit synthesis.
+\newblock \emph{Izv. VUZ Radiofizika}, 1958.
+
+\bibitem[PS86]{PS86}
+R.~Paturi, J.~Simon.
+\newblock Probabilistic communication complexity.
+\newblock \emph{J. Comput. System Sci.} 33(1), 1986.
+
+\bibitem[RS10]{RS10}
+A.~Razborov, A.~Sherstov.
+\newblock The sign-rank of {AC}$^0$.
+\newblock \emph{SIAM J. Comput.} 39(5), 2010.
+
+\bibitem[Sha49]{Sha49}
+C.~Shannon.
+\newblock The synthesis of two-terminal switching circuits.
+\newblock \emph{Bell System Technical Journal} 28, 1949.
+
+\end{thebibliography}
+
+\end{document}
