@@ -12,8 +12,8 @@ degree of the unique multilinear polynomial over F_p that agrees with f
 on {0,1}^m; constants, including 0, have degree 0. AND_m is the
 conjunction of all m variables. Let
 
-   s(D, E) = max { m : deg_2(Q) ≤ D and deg_3(Q ⊕ AND_m) ≤ E for some
-                       Boolean Q on m variables }.
+   s(D, E) = sup { m : deg_2(Q) ≤ D and deg_3(Q ⊕ AND_m) ≤ E for some
+                       Boolean Q on m variables }   (possibly ∞).
 
 In one characteristic the analogue is trivial: Q and Q ⊕ AND_m cannot
 both have p-degree < m. Gopalan, Lovett and Shpilka (2010) show that
@@ -168,10 +168,11 @@ D ≥ 17). Some have E ≤ 2D (D = 17, E = 24, m = 43), but none has
 m > 3D, so none contradicts TCA₂.
 
 
-5. FURTHER EVIDENCE FOR TCA₂ (computations; scripts in tca/scripts/)
+5. FURTHER COMPUTATIONS (scripts in tca/scripts/)
 
- * Exhaustive search: no violation of the additive bound with
-   m = D + E + 1 for (D,E) = (3,0), (3,1), (3,2), (3,3), (4,0), (4,1).
+ * Exhaustive search, small cases of the additive bound: no violation
+   with m = D + E + 1 for (D,E) = (3,0), (3,1), (3,2), (3,3), (4,0),
+   (4,1). (These are not cases of TCA₂.)
  * Two-block symmetric functions: the additive bound (hence TCA₂) holds
    for every Q that is symmetric within each of two blocks of variables,
    with deg_2(Q) ≤ 5 and all block sizes a, b. In the Walsh form
