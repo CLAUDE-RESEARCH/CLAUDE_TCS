@@ -55,6 +55,13 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
 * **Evidence for TCA₂:** it holds for D ≤ 2, for all symmetric Q with D ≤ 30 (complete scans), for all Q
   symmetric within each of two blocks of variables with D ≤ 6, and for all cubics symmetric within three blocks (all block
   sizes).
+* **Why classical methods are needed (paper):** if the F3 part may be [f ≠ 0] for a *nonclassical* polynomial f of degree D,
+  the example f = (|x_1| + … + |x_m| − m)/3^k mod 1 used by Bhowmick and Lovett gives AND_m = 1 ⊕ [f ≠ 0] with
+  m = 3^{(D+1)/2} − 1, so TCA₂ and every 2^{o(D)} bound fail for that relaxation; proofs must use classicality (Fermat over F3,
+  as in the derivative step), and Tardos–Barrington-type arguments stop at the logarithmic order.
+* **Combinatorial form (paper, computer-checked):** s(D, E) is the largest m for which a hypergraph H on m vertices with edges of
+  size ≤ D (the monomials of Q(1 − x), complemented if it is 1 at 0) has ec(H[T]) ≡ −(−1)^{|T|} (mod 3) for every vertex set T with |T| > E, where ec counts
+  the sets of edges inside T whose union is T. Also: if Q has a nonzero period, Q(x ⊕ v) = Q(x), then m ≤ E + 1.
 * Note: [tca/tca-note.pdf](tca/tca-note.pdf) (source tca/tca-note.txt); scripts in tca/scripts/.
 
 ### Checking the Lean proofs
@@ -85,6 +92,8 @@ The folder contains the 39 source files the statements import, a subset of a lar
 * A. Razborov, A. Sherstov. The sign-rank of AC⁰. SIAM J. Comput. 2010.
 * C. Shannon. The synthesis of two-terminal switching circuits. 1949.
 * D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean functions as polynomials modulo composite numbers. 1994.
+* A. Bhowmick, S. Lovett. Nonclassical polynomials as a barrier to polynomial lower bounds. CCC 2015;
+  [arXiv:1412.4719](https://arxiv.org/abs/1412.4719).
 * C. Carlet. Boolean Functions for Cryptography and Coding Theory. Cambridge University Press, 2021.
 * N. Bhatnagar, P. Gopalan, R. J. Lipton. Symmetric polynomials over Z_m and simultaneous communication protocols. JCSS 2006;
   [ECCC TR03-047](https://eccc.weizmann.ac.il/eccc-reports/2003/TR03-047/).
