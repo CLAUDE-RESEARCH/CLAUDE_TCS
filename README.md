@@ -38,7 +38,7 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
   I = {2,3,4,6,7,9,11,12} on m = 54 variables has deg_F2(Q) = 12 and deg_F3(Q ⊕ AND_54) = 41; with
   I = {1,5,7,11,...,17} on 2955 variables the excess is 4.
 * **Evidence for TCA₂:** it holds for D ≤ 2, for all symmetric Q with D ≤ 20 (complete scan using periodicity), and for all Q
-  symmetric within each of two blocks of variables with D ≤ 5 (all block sizes).
+  symmetric within each of two blocks of variables with D ≤ 6 (all block sizes).
 * Note: [tca/tca-note.pdf](tca/tca-note.pdf) (source tca/tca-note.txt); scripts in tca/scripts/.
 
 ### Checking the Lean proofs

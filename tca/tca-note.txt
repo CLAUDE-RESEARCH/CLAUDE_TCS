@@ -173,7 +173,10 @@ m > 3D, so none contradicts TCA₂.
    are sums of powers (1 + ω)^a, ω an 8th root of unity in F_9; once
    a, b > D they depend only on a mod 8 and b mod 8 (checked directly),
    so the scans over all a ≤ b ≤ 300 (D = 3), 120 (D = 4) and 40
-   (D = 5) are complete.
+   (D = 5) are complete. For D = 6, TCA₂ itself holds for all two-block
+   Q: setting a variable to 1 keeps an instance with the same degree
+   bounds, so a violation would give one at m = 3D + 1 = 19, and all
+   splits a + b = 19 (2^27 candidates each) were checked.
  * Cubics invariant under the collineation groups of PG(2,2), AG(2,3),
    PG(3,2), AG(3,3) and PG(4,2) (m = 7 … 31): no violation.
 
