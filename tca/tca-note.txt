@@ -22,8 +22,10 @@ Boolean functions of low degree in two different characteristics are
 juntas; here the function has low degree in one characteristic and is
 one point away from low degree in the other. The natural guess is the
 additive bound s(D, E) ≤ D + E. It holds for D ≤ 2, exactly (Theorem B),
-but it is FALSE in general (Theorem C). For each fixed D, s(D, E) grows
-only linearly in E (Theorem D and its Corollary, Section 6).
+but it is FALSE in general (Theorem C). Unconditionally,
+s(D, E) ≤ 2^D·(E − 2) + D + 2 (Theorem E, checked in Lean), which also
+gives the additive bound for E ≤ 2; and for each fixed E, s(D, E) is
+linear in D (Theorem D). See Section 6.
 
 
 2. WHY IT MATTERS: THRESHOLDS NEED XOR-TYPE MOD_6 REPRESENTATIONS
@@ -64,7 +66,8 @@ that this gap has not moved for twenty years. I know of no
 superlogarithmic MOD_6-degree lower bound in this accepting-set sense for
 any explicit function. (Green 2000 proves linear bounds for MOD_q under a
 different, one-sided notion of weak representation.) TCA₂ would give a
-linear bound for majority; it may well be hard, or false.
+linear bound for majority; it may well be hard, or false. Theorem E of
+Section 6 gives, unconditionally, the logarithmic order for majority.
 
 
 3. THE CASE D ≤ 2: s(2, E) = 2⌊E/2⌋ + 2
@@ -213,6 +216,38 @@ lifts q̃, h̃ put P = 3q̃ + 4h̃, so that P mod 2 = q, P mod 3 = h, and
 AND_m(x) = 1 iff P(x) mod 6 ∈ {3, 4}. Its degree is max(D, E), so the
 Ω(log m) lower bound of Tardos and Barrington for weak MOD_6
 representations of OR (equivalently AND) gives s(D, E) ≤ 2^{O(D+E)}.
+Theorem E below makes this explicit: s(D, E) ≤ 2^D·(E − 2) + D + 2.
+
+THEOREM E (derivative step; checked in Lean). If AND_S = q ⊕ h with
+deg_2(q) ≤ D + 1, deg_3(h) ≤ E + 1 and j ∈ S, then the derivatives
+q′(x) = q(x) ⊕ q(x ⊕ e_j) and h′(x) = h(x) ⊕ h(x ⊕ e_j) satisfy
+AND_{S∖j} = q′ ⊕ h′, with deg_2(q′) ≤ D and deg_3(h′) ≤ 2E.
+
+Proof. AND_S(x) ⊕ AND_S(x ⊕ e_j) = 1 iff exactly one of x, x ⊕ e_j
+contains S, iff x contains S ∖ {j}. Over F_2, q′ is the derivative of q
+in direction j. Over F_3 write h = A + x_j·B with A, B free of x_j; then
+deg B ≤ E, B takes values in {−1, 0, 1}, and h′ = B², since
+h(x) ≠ h(x ⊕ e_j) iff B(x) ≠ 0. ∎
+
+If q is constant, h is AND_m or its complement, of F_3-degree m; so
+s(0, E) = E, and likewise s(D, 0) = D. Theorem E gives
+s(D, E) ≤ 1 + s(D − 1, 2E − 2), and induction gives
+
+   s(D, E) ≤ 2^D·(E − 2) + D + 2   for E ≥ 2,   and s(D, 1) ≤ D.
+
+Lean: TCADeriv.card_le_bnd and TCADeriv.bnd_two (file
+lean/KtHardness/TCADeriv.lean). So the additive bound s(D, E) ≤ D + E
+holds for every D when E ≤ 2, the counterpart of Theorem B (D ≤ 2); and
+since s(D, E) ≥ max(D, E) (take q = 0 or h = 0), s(D, E) = Θ(E) as
+E → ∞ for each fixed D.
+
+COROLLARY 1 (checked in Lean). A MOD_6∘AND_D circuit computing majority
+on n = 2W + 1 variables has W + 1 ≤ 2^D·2D + D + 2, so its weak MOD_6
+degree is at least log_2 n − log_2 log_2 n − O(1) (TCADeriv.majority_lb,
+through Theorem A; TCADeriv.threshold_lb for general thresholds). This is
+the order of the Tardos–Barrington bound, which applies to OR and hence
+to majority by fixing half of the variables to 1; here it comes from an
+elementary argument specific to thresholds.
 
 THEOREM D (facet reduction; checked in Lean). Let AND_m = q ⊕ h with
 deg_2(q) ≤ D, deg_3(h) ≤ E and d = max(D, E) < m. For each i the facet
@@ -241,14 +276,15 @@ p, q and every Boolean f that depends on all of its n variables. Applied
 to g_i on its relevant variables with (p, q) = (2, 3) and (3, 2), this
 gives J(D, E) ≤ D·E·min(4^D, 2·9^E). Hence:
 
-COROLLARY. s(D, E) ≤ max(D, E) + D·E·min(4^D, 2·9^E). Since
-s(D, E) ≥ max(D, E) (take q = 0 or h = 0), s(D, E) = Θ(E) as E → ∞ for
-each fixed D, and s(D, E) = Θ(D) as D → ∞ for each fixed E. So the
-constant-factor form of the question has a positive answer when one of
-the two degrees is bounded, with a constant depending on that degree.
+COROLLARY 2. s(D, E) ≤ max(D, E) + D·E·min(4^D, 2·9^E). For fixed D
+Theorem E is stronger; the new information is that s(D, E) = Θ(D) as
+D → ∞ for each fixed E. With Theorem E, the constant-factor form of the
+question has a positive answer when one of the two degrees is bounded,
+with a constant depending on that degree.
 
-Limits of this route. For E = 2D, the case of Section 2, the Corollary
-gives only 2^{O(D)}, and the facet reduction cannot do better by itself:
+Limits. For E = 2D, the case of Section 2, Theorems D and E give only
+2^{O(D)}. Theorem E loses a factor 2 in E per unit of D, and the facet
+reduction cannot do better by itself:
 the addressing function f(a, y) = y_a (a ∈ {0,1}^k, y ∈ {0,1}^{2^k}) has
 degree k + 1 in every characteristic and depends on all k + 2^k
 variables, so J(D, D) ≥ 2^{D−1}. A proof of TCA₂ along these lines must
@@ -276,9 +312,9 @@ of Section 4 are much sharper still: at most 3D for E = 2D and D ≤ 30.)
    MOD_6-degree lower bound for majority.)
  * Is s(D, E) ≤ K·(D + E) for an absolute constant K? (True with K = 3
    for symmetric splittings, and with a constant depending on min(D, E)
-   by the Corollary. Same consequence, with n/(6K).)
+   by Theorems D and E. Same consequence, with n/(6K).)
  * Is s(D, E) bounded by a polynomial in D + E? The general bound known
-   is 2^{O(D+E)}.
+   is 2^D·(E − 2) + D + 2.
  * How large can s(D, E) − (D + E) be? Among symmetric Q with D ≤ 22 the
    largest excess is 4.
 

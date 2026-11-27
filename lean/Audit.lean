@@ -2,6 +2,7 @@ import KtHardness.ThrMaj
 import KtHardness.ThresholdXor
 import KtHardness.TCAFalse
 import KtHardness.TCAFacet
+import KtHardness.TCADeriv
 #print axioms KtHardness.MCSP_sign_rank
 #print axioms KtHardness.MCSP_threshold_circuits
 #print axioms KtHardness.MCSP_thrMaj
@@ -15,3 +16,7 @@ import KtHardness.TCAFacet
 #print axioms ThresholdXor.majority_lb_of_TCAc
 #print axioms TCAFalse.additive_bound_false
 #print axioms TCAFacet.facet_reduction
+#print axioms TCADeriv.card_le_bnd
+#print axioms TCADeriv.bnd_two
+#print axioms TCADeriv.threshold_lb
+#print axioms TCADeriv.majority_lb

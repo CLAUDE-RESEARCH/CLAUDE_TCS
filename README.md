@@ -37,12 +37,19 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
 * **The additive bound is false in general (Lean: `TCAFalse.additive_bound_false`):** the symmetric function Q = ⊕_{i∈I} e_i with
   I = {2,3,4,6,7,9,11,12} on m = 54 variables has deg_F2(Q) = 12 and deg_F3(Q ⊕ AND_54) = 41; with
   I = {2,4,9,11,13,14,15,18,19} on 89 variables the excess is 4 (the largest among symmetric Q with D ≤ 22).
-* **Linear for each fixed degree (Lean-checked reduction plus a published theorem):** in any splitting, some facet function
+* **Unconditional bound (Lean: `TCADeriv.card_le_bnd`, `TCADeriv.bnd_two`):** s(D, E) ≤ 2^D(E − 2) + D + 2 for E ≥ 2, and
+  s(D, 1) ≤ D. The F2-derivative of a splitting in a direction j ∈ S splits AND_{S∖j}, with degrees D − 1 and 2E − 2 (over F3
+  the XOR across j is the square of the derivative). So the additive bound holds for every D when E ≤ 2, and s(D, E) = Θ(E)
+  for each fixed D.
+* **Majority, unconditionally (Lean: `TCADeriv.majority_lb`, `TCADeriv.threshold_lb`):** a MOD_6∘AND_D circuit computing
+  majority on n = 2W + 1 variables has W + 1 ≤ 2^D·2D + D + 2, i.e. weak MOD_6 degree ≥ log₂ n − log₂ log₂ n − O(1). This is the
+  order of the Tardos–Barrington bound (for OR, hence for majority by restriction), here by an elementary argument.
+* **Linear for each fixed F3-degree (Lean-checked reduction plus a published theorem):** in any splitting, some facet function
   q|_{x_i=0} (which equals h|_{x_i=0}) has deg_F2 ≤ D and deg_F3 ≤ E and depends on at least m − max(D, E) variables
   (`TCAFacet.facet_reduction`). With the bound deg_F3(f) ≥ n/(deg_F2(f)·4^{deg_F2(f)}) of Gopalan, Lovett and Shpilka for
-  functions depending on all n variables, this gives s(D, E) ≤ max(D, E) + D·E·min(4^D, 2·9^E), so s(D, E) = Θ(E) for each
-  fixed D. For symmetric Q, s(D, E) ≤ 2D + 3E − 2 by periodicity (Fine–Wilf). In general only s(D, E) ≤ 2^{O(D+E)} is known
-  (a splitting is a weak MOD_6 representation of AND; Tardos–Barrington).
+  functions depending on all n variables, this gives s(D, E) ≤ max(D, E) + D·E·min(4^D, 2·9^E), so s(D, E) = Θ(D) for each
+  fixed E. For symmetric Q, s(D, E) ≤ 2D + 3E − 2 by periodicity (Fine–Wilf). For E = 2D all general bounds are exponential
+  in D.
 * **Evidence for TCA₂:** it holds for D ≤ 2, for all symmetric Q with D ≤ 30 (complete scans), for all Q
   symmetric within each of two blocks of variables with D ≤ 6, and for all cubics symmetric within three blocks (all block
   sizes).
@@ -57,10 +64,10 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` prints the axioms of the thirteen main statements; each depends only on `propext`, `Classical.choice` and
+`Audit.lean` prints the axioms of the seventeen main statements; each depends only on `propext`, `Classical.choice` and
 `Quot.sound`. (`TCA2` and `TCAc` are definitions used as hypotheses, not axioms.)
 Toolchain and Mathlib version are pinned in `lean/lean-toolchain`, `lean/lakefile.toml` and `lean/lake-manifest.json`.
-The folder contains the 37 source files the statements import, a subset of a larger development.
+The folder contains the 38 source files the statements import, a subset of a larger development.
 
 ### References
 
