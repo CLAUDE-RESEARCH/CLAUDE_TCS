@@ -34,8 +34,9 @@ size thresholds.
   sense is known to me for an explicit function (Tardos–Barrington: Ω(log n) for OR), so TCA is a strong statement and may be hard or false.
 * **Proved on paper:** TCA for deg_F2(Q) ≤ 2 (Walsh spectra of quadratics), and the bound is sharp for every m (dual bent
   functions), so the exact maximum for deg_F2(Q) ≤ 2 is m = 2⌊E/2⌋ + 2; consistent with exhaustive searches.
-* **Computer-checked:** TCA for all symmetric Q with deg_F2(Q) ≤ 11 and every m; no counterexample in several structured
-  families (exhaustive small cases, two-block symmetric functions, cubics invariant under 2-transitive Steiner triple systems).
+* **Computer-checked:** TCA for all symmetric Q with deg_F2(Q) ≤ 11 and every m, and for all Q symmetric within each of two
+  blocks of variables with deg_F2(Q) ≤ 5 and all block sizes (periodicity makes the finite scans complete); no counterexample
+  in further structured families (exhaustive small cases, cubics invariant under 2-transitive Steiner triple systems).
 * Note: [tca/tca-note.pdf](tca/tca-note.pdf) (source tca/tca-note.txt); scripts in tca/scripts/.
 
 ### Checking the Lean proofs
