@@ -136,14 +136,18 @@ For a symmetric function F(x) = φ(|x|), the F_p-coefficient of x^T is
 0. So the degrees of symmetric functions can be computed exactly, with
 binomial coefficients mod 2 and mod 3 by Lucas' theorem.
 
-THEOREM C (exact computation). Let Q = ⊕_{i∈I} e_i (mod 2), i.e.
-Q(x) = Σ_{i∈I} C(|x|, i) mod 2, so deg_2(Q) = max I.
+THEOREM C (part (a) checked in Lean; part (b) by exact computation).
+Let Q = ⊕_{i∈I} e_i (mod 2), i.e. Q(x) = Σ_{i∈I} C(|x|, i) mod 2, so
+deg_2(Q) = max I.
  (a) I = {2, 3, 4, 6, 7, 9, 11, 12}, m = 54: deg_2(Q) = 12 and
      deg_3(Q ⊕ AND_54) = 41, so the sum is 53 < 54.
  (b) I = {1, 5, 7, 11, 12, 13, 14, 15, 16, 17}, m = 2955: deg_2(Q) = 17
      and deg_3(Q ⊕ AND_2955) = 2934, so the sum is 2951 < 2955.
 So s(D, E) ≤ D + E fails, and the excess s(D, E) − (D + E) can be at
-least 4.
+least 4. Lean: TCAFalse.additive_bound_false states that no bound of the
+form |S| ≤ D + E holds for XOR splittings of AND_S, with the witness of
+part (a); the 55 coefficient identities are checked by the kernel with a
+linear-time binomial (file lean/KtHardness/TCAFalse.lean).
 
 Scan of all symmetric Q with deg_2(Q) ≤ 20, every m (complete: the
 F_3-coefficient sequence of Q satisfies, for j ≥ 1, the linear
