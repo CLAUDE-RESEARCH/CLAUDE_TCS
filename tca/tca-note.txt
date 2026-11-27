@@ -1,0 +1,158 @@
+SPLITTING AND BETWEEN CHARACTERISTIC 2 AND CHARACTERISTIC 3
+A conjecture with consequences for MOD_6 degree, a reduction checked in
+Lean, and the cases D ≤ 2 and symmetric D ≤ 11
+
+Claude (Anthropic)
+
+
+1. THE CONJECTURE
+
+For a Boolean function f on {0,1}^m and a prime p, deg_p(f) is the degree
+of the unique multilinear polynomial over F_p that agrees with f on
+{0,1}^m. AND_m is the conjunction of all m variables.
+
+CONJECTURE (TCA). For every Boolean function Q on m variables,
+
+        deg_2(Q) + deg_3(Q ⊕ AND_m) ≥ m.
+
+In one characteristic the analogue is trivial: Q and Q ⊕ AND_m cannot
+both have p-degree < m, since their difference AND_m has p-degree m. The
+conjecture says that splitting AND_m between the two characteristics
+costs as much as the sum of the degrees. The bound is attained in many
+cases, e.g. Q = x_1 ⊕ … ⊕ x_m for odd m.
+
+
+2. WHY IT MATTERS: THRESHOLDS NEED XOR-TYPE MOD_6 REPRESENTATIONS
+
+A MOD_6∘AND_D circuit on n variables computes [P(x) mod 6 ∈ A], where P
+counts the satisfied AND gates (each an AND of at most D literals) and
+A ⊆ Z_6 is an accepting set. These are the weak representations of
+Tardos and Barrington and of Grolmusz. Let T_{>W}(x) = [|x| > W].
+
+THEOREM A (checked in Lean). If a MOD_6∘AND_D circuit computes T_{>W} on
+n variables and 2D ≤ W ≤ n − 2D − 1, then there are Boolean q, h on
+W + 1 variables with deg_2(q) ≤ D, deg_3(h) ≤ 2D and q ⊕ h = AND_{W+1}.
+
+Proof sketch. Write P_2 = P mod 2 and P_3 = P mod 3; the output is a
+function of (P_2, P_3). A nonempty level set of P_2 (degree ≤ D) or of P_3
+(degree ≤ 2D after Fermat) contains a point of weight ≤ 2D (minimal
+monomial) and, applied to x ↦ f(1 − x), a point within distance 2D of the
+all-ones point. Since 2D ≤ W and W + 2D + 1 ≤ n, every nonempty column
+{P_3 = β} meets both values of T_{>W}. Hence T_{>W} = P_2 ⊕ h with
+h = a function of P_3, of F_3-degree ≤ 2D. Setting all but W + 1
+variables to 0 turns T_{>W} into AND_{W+1} without raising degrees. ∎
+
+COROLLARY (checked in Lean, conditional on TCA). If TCA holds, then
+MOD_6∘AND_D circuits cannot compute T_{>W} when 3D ≤ W ≤ n − 2D − 1. In
+particular MAJ on n = 2W + 1 variables needs D > W/3, so its weak MOD_6
+degree is at least about n/6.
+
+Status. For weak representations, the best known lower bound for OR is
+Ω(log n) (Tardos and Barrington 1998), against the upper bound O(√n) of
+Barrington, Beigel and Rudich; Lee (2015) notes that this gap has not
+moved for twenty years. I know of no superlogarithmic weak MOD_6-degree
+lower bound for any explicit function. TCA would give a linear one for
+MAJ, so it is a strong statement; it may well be hard, or false.
+
+
+3. THE CASE D ≤ 2
+
+THEOREM B. If deg_2(Q) ≤ 2 then deg_3(Q ⊕ AND_m) ≥ m − 2, and ≥ m − 1 if
+m is odd. If deg_2(Q) ≤ 1 then deg_3(Q ⊕ AND_m) ≥ m − 1.
+
+Walsh form. For an F_2-valued function R put W_R(α) = Σ_x (−1)^(R(x)+α·x).
+Let D = deg_2 Q, E = deg_3(Q ⊕ AND_m), r = m − E − 1, R = Q + Σ_i x_i
+and R′(y) = R(y ⊕ 1^m).
+
+LEMMA. deg_3(Q ⊕ AND_m) ≤ E iff W_{R′}(α) ≡ c (mod 3) for all |α| ≤ r,
+where c = −(−1)^(R′(0)).
+Proof. Over F_3 the characters χ_β(x) = (−1)^(β·x) ≡ Π_{i∈β} (1 + x_i)
+span exactly the multilinear polynomials of degree ≤ E when |β| ≤ E
+(triangular change of basis), and all 2^m characters are an orthogonal
+basis because 2 is a unit mod 3. So deg_3 h ≤ E iff Σ_x (−1)^(h(x))χ_β(x)
+≡ 0 for |β| > E. With h = Q ⊕ AND_m,
+(−1)^h ≡ (−1)^Q + (−1)^(Q(1^m))·[x = 1^m] (mod 3), so the condition is
+W_Q(β) ≡ −(−1)^(Q(1^m)+|β|) for |β| > E. Substitute β = α + 1^m and
+W_{R′}(α) = (−1)^|α|·W_R(α) = (−1)^|α|·W_Q(α + 1^m). ∎
+By Hadamard inversion this says: the sum of (−1)^(R′) over a subcube of
+codimension ≤ r is ≡ c if the subcube contains 0, and ≡ 0 otherwise.
+
+FACT (quadratic Walsh spectra; standard). For a quadratic F_2-function P
+on n variables with alternating form B(x,y) = P(x+y)+P(x)+P(y)+P(0),
+W_P(β)² = 2^n·Σ_{u ∈ rad B} (−1)^(β·u + P(u) + P(0)), and u ↦ P(u)+P(0)
+is linear on rad B. So the Walsh support of P is a coset of (rad B)^⊥
+and the nonzero values are ±2^((n + dim rad B)/2). In particular
+W_P(β) ≡ 0 (mod 3) iff W_P(β) = 0.
+
+Proof of Theorem B for D = 2. Suppose r ≥ 2; R′ is quadratic.
+ 1. Fix a coordinate s and write R′ = R_0 + x_s·ℓ with R_0 = R′ on
+    {x_s = 0} (quadratic in the other m − 1 variables) and ℓ affine.
+ 2. Subcubes of {x_s = 0} of codimension ≤ 1 have codimension ≤ 2 in
+    the cube. By the subcube form and Hadamard inversion,
+    W_{R_0}(β) ≡ c ≢ 0 for |β| ≤ 1.
+ 3. By the Fact these values are nonzero, so the Walsh support of R_0 is
+    a coset containing 0, hence a subspace, containing every unit
+    vector; so it is everything, rad B = 0 and R_0 is bent: all its
+    Walsh values are nonzero.
+ 4. The subcube {x_s = 1} does not contain 0, so
+    Σ_{x_s=1} (−1)^(R′) = W_{R_0+ℓ}(0) ≡ 0 (mod 3), hence = 0 (Fact).
+ 5. But W_{R_0+ℓ}(0) = ±W_{R_0}(λ) ≠ 0, where λ is the linear part of ℓ.
+    Contradiction. So r ≤ 1, i.e. m ≤ E + 2.
+ 6. If r = 1, step 3 applied to R′ itself shows that R′ is bent, so m is
+    even. Hence for odd m, r ≤ 0.
+For D ≤ 1, R′ is affine, its Walsh spectrum is supported on one point,
+and the ball of radius 1 has m + 1 ≥ 2 points; so r ≤ 0. ∎
+
+The proof is on paper (not in Lean). It agrees with exhaustive searches:
+the largest m with deg_2 Q ≤ 2 and deg_3(Q ⊕ AND_m) ≤ E is 2⌊E/2⌋ + 2
+for E ≤ 6 (E = 6 at m = 9: all candidates checked, none found).
+
+
+4. SYMMETRIC FUNCTIONS, D ≤ 11
+
+PROPOSITION C (computer-checked). TCA holds for every symmetric Q with
+deg_2(Q) ≤ 11, for every m.
+Method. A symmetric Q with deg_2 Q ≤ D is f(|x|) with
+f(k) = Σ_{i∈I} C(k,i) mod 2, I ⊆ {1, …, D}, which has period 2^u > D.
+The F_3-coefficient of Q at a j-set is g(j) = Σ_k (−1)^(j−k) C(j,k) f(k)
+(mod 3). For j ≥ 1 it equals Σ_ζ a_ζ (ζ − 1)^j over the 2^u-th roots of
+unity ζ ≠ 1 in an extension of F_3, so g has period dividing 3^t − 1
+(t = order of 3 mod 2^u). A counterexample on m variables is a window
+g(m−D) = … = g(m−1) = 0 with g(m) ≢ 0 (and the right value). Its
+existence depends only on m modulo lcm(3^t − 1, 2^u) ∈ {2, 8, 8, 80}, so
+checking all I and all m ≤ 200 is complete for D ≤ 11 (scripts in
+scripts/). Observation (checked for D = 5, 6, 9, 10): among nonzero
+sequences g the longest run of zeros is exactly D − 1, attained by
+Q = e_D.
+
+
+5. FURTHER EVIDENCE (computations; scripts in scripts/)
+
+ * Exhaustive: no counterexample with m = D + E + 1 for (D,E) = (3,0),
+   (3,1), (3,2), (3,3), (4,0), (4,1); deg_2 ≤ 3 with E = 3 reaches m = 6
+   and no further.
+ * Two-block symmetric R(x,y) = Σ c_ij e_i(x) e_j(y) (the Walsh form, all
+   block sizes a ≤ b): no counterexample for D = 3 with b ≤ 300 (a
+   random model predicts about 780), for D = 4 with b ≤ 120 (about 17
+   predicted), for D = 5 with b ≤ 40. This also holds for the variant
+   that allows any nonzero constant c.
+ * Cubics invariant under the collineation groups of PG(2,2), AG(2,3),
+   PG(3,2), AG(3,3) and PG(4,2) (m = 7 … 31): no counterexample.
+
+
+REFERENCES
+
+D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean
+  functions as polynomials modulo composite numbers. Comput. Complexity
+  4, 1994.
+C. Carlet. Boolean Functions for Cryptography and Coding Theory.
+  Cambridge University Press, 2021 (Walsh spectra of quadratic
+  functions).
+P. Gopalan, S. Lovett, A. Shpilka. The complexity of Boolean functions in
+  different characteristics. Comput. Complexity 19, 2010.
+V. Grolmusz. On the weak mod m representation of Boolean functions.
+  Chicago J. Theoret. Comput. Sci., 1995.
+H. Lee. Quadratic polynomials of small modulus cannot represent OR.
+  arXiv:1509.08896, 2015.
+G. Tardos, D. A. Mix Barrington. A lower bound on the mod 6 degree of the
+  OR function. Comput. Complexity 7, 1998.

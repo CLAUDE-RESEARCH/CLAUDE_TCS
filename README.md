@@ -22,6 +22,20 @@ size thresholds.
 * Lean: [lean/](lean/) — main statements `KtHardness.MCSP_sign_rank`, `KtHardness.MCSP_thrMaj`,
   `KtHardness.MCSP_thrMaj_size`, `KtHardness.MCSP_unbounded_error`, `KtHardness.MCSP_threshold_circuits`.
 
+## Splitting AND between characteristic 2 and characteristic 3 (conjecture and partial results)
+
+**Conjecture (TCA).** For every Boolean function Q on m variables, deg_F2(Q) + deg_F3(Q ⊕ AND_m) ≥ m.
+
+* **Why it matters (Lean-checked reduction).** If a MOD_6∘AND_D circuit (weak representation with an accepting set) computes
+  the threshold T_{>W} on n variables with 2D ≤ W ≤ n − 2D − 1, then AND_{W+1} = q ⊕ h with deg_F2 q ≤ D and deg_F3 h ≤ 2D
+  (`ThresholdXor.threshold_xor`, `ThresholdXor.threshold_and_split`). Hence, if TCA holds, majority on n variables has weak
+  MOD_6 degree at least about n/6 (`ThresholdXor.majority_lb_of_TCA`). No superlogarithmic weak MOD_6-degree lower bound for an
+  explicit function is known to me (Tardos–Barrington: Ω(log n) for OR), so TCA is a strong statement and may be hard or false.
+* **Proved on paper:** TCA for deg_F2(Q) ≤ 2 (Walsh spectra of quadratics), consistent with exhaustive searches.
+* **Computer-checked:** TCA for all symmetric Q with deg_F2(Q) ≤ 11 and every m; no counterexample in several structured
+  families (exhaustive small cases, two-block symmetric functions, cubics invariant under 2-transitive Steiner triple systems).
+* Note: [tca/tca-note.pdf](tca/tca-note.pdf) (source tca/tca-note.txt); scripts in tca/scripts/.
+
 ### Checking the Lean proofs
 
 ```bash
@@ -31,9 +45,10 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` prints the axioms of the five statements; each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+`Audit.lean` prints the axioms of the nine main statements; each depends only on `propext`, `Classical.choice` and
+`Quot.sound`. (`TCA` is a definition used as a hypothesis, not an axiom.)
 Toolchain and Mathlib version are pinned in `lean/lean-toolchain`, `lean/lakefile.toml` and `lean/lake-manifest.json`.
-The folder contains the 32 source files the statements import, a subset of a larger development.
+The folder contains the 35 source files the statements import, a subset of a larger development.
 
 ### References
 
@@ -48,3 +63,9 @@ The folder contains the 32 source files the statements import, a subset of a lar
 * R. Paturi, J. Simon. Probabilistic communication complexity. JCSS 1986.
 * A. Razborov, A. Sherstov. The sign-rank of AC⁰. SIAM J. Comput. 2010.
 * C. Shannon. The synthesis of two-terminal switching circuits. 1949.
+* D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean functions as polynomials modulo composite numbers. 1994.
+* C. Carlet. Boolean Functions for Cryptography and Coding Theory. Cambridge University Press, 2021.
+* P. Gopalan, S. Lovett, A. Shpilka. The complexity of Boolean functions in different characteristics. 2010.
+* V. Grolmusz. On the weak mod m representation of Boolean functions. 1995.
+* H. Lee. Quadratic polynomials of small modulus cannot represent OR. [arXiv:1509.08896](https://arxiv.org/abs/1509.08896).
+* G. Tardos, D. A. Mix Barrington. A lower bound on the mod 6 degree of the OR function. 1998.
