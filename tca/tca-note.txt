@@ -205,6 +205,14 @@ m > 3D, so none contradicts TCA₂.
 
 6. OPEN QUESTIONS
 
+Known unconditional bound. An XOR splitting AND_m = q ⊕ h with
+deg_2(q) ≤ D and deg_3(h) ≤ E is itself a weak MOD_6 representation of
+AND_m: with integer lifts q̃, h̃ put P = 3q̃ + 4h̃, so that P mod 2 = q,
+P mod 3 = h, and AND_m(x) = 1 iff P(x) mod 6 ∈ {3, 4}. Its degree is
+max(D, E), so the Ω(log m) lower bound of Tardos and Barrington for weak
+MOD_6 representations of OR (equivalently AND) gives s(D, E) ≤ 2^{O(D+E)}.
+TCA₂ asks for a linear bound instead of this exponential one.
+
  * TCA₂: is s(D, 2D) ≤ 3D for every D? (True for D ≤ 2, symmetric
    D ≤ 30, two-block D ≤ 6, three-block D = 3. It would give a linear weak
    MOD_6-degree lower bound for majority.)
