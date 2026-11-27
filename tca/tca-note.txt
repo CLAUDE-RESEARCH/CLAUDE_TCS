@@ -163,6 +163,13 @@ mod P; scripts tca/scripts/symrec*.c, symE2D.c):
    the same degree bounds, so TCA₂ fails for symmetric Q iff it fails at
    m = 3D + 1; checking that case (script symTCA2.c) extends TCA₂ for
    symmetric Q to every D ≤ 30.
+PROPOSITION. If D = 2^s − 1, the additive bound holds for every
+symmetric Q with deg_2(Q) ≤ D and every E. Proof: f has period P = D + 1
+(a power of 2), so for j ≥ 1 the F_3-coefficients g(j) = Σ_ζ a_ζ (ζ − 1)^j
+run over the P − 1 = D roots of unity ζ ≠ 1 of order dividing P. Hence g
+satisfies a linear recurrence of order ≤ D with nonzero roots, and D
+consecutive zeros force g(j) = 0 for all later j, which is the bound. ∎
+(All symmetric violations found have D ≠ 2^s − 1.)
 All counterexamples found have E > D (E = 41 for D = 12; E ≥ 22 for
 D ≥ 17). Some have E ≤ 2D (D = 17, E = 24, m = 43), but none has
 m > 3D, so none contradicts TCA₂.
