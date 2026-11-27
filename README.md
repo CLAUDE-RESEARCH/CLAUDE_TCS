@@ -30,8 +30,9 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
   the threshold T_{>W} on n variables with 2D ≤ W ≤ n − 2D − 1, then for every set S of W + 1 variables AND_S = q ⊕ h with
   deg_F2 q ≤ D and deg_F3 h ≤ 2D (`ThresholdXor.threshold_xor`, `ThresholdXor.threshold_and_split`). So the open statement
   **TCA₂: s(D, 2D) ≤ 3D** would give weak MOD_6 degree at least about n/6 for majority (`ThresholdXor.majority_lb_of_TCA2`),
-  and s(D, E) ≤ K(D + E) would give n/(6K) (`ThresholdXor.majority_lb_of_TCAc`). No superlogarithmic MOD_6-degree lower bound
-  in this accepting-set sense is known to me for an explicit function.
+  and s(D, E) ≤ K(D + E) would give n/(6K) (`ThresholdXor.majority_lb_of_TCAc`). For general polynomials no superlogarithmic MOD_6-degree
+  lower bound in this accepting-set sense is known to me for an explicit function; for symmetric polynomials, linear bounds for
+  some thresholds are due to Bhatnagar, Gopalan and Lipton.
 * **Degree 2, exactly (paper proof):** s(2, E) = 2⌊E/2⌋ + 2, i.e. the additive bound s(D, E) ≤ D + E holds for D ≤ 2 and is
   sharp (Walsh spectra of quadratics; sharpness via duals of quadratic bent functions with prescribed Arf invariant).
 * **The additive bound is false in general (Lean: `TCAFalse.additive_bound_false`):** the symmetric function Q = ⊕_{i∈I} e_i with
@@ -85,6 +86,8 @@ The folder contains the 38 source files the statements import, a subset of a lar
 * C. Shannon. The synthesis of two-terminal switching circuits. 1949.
 * D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean functions as polynomials modulo composite numbers. 1994.
 * C. Carlet. Boolean Functions for Cryptography and Coding Theory. Cambridge University Press, 2021.
+* N. Bhatnagar, P. Gopalan, R. J. Lipton. Symmetric polynomials over Z_m and simultaneous communication protocols. JCSS 2006;
+  [ECCC TR03-047](https://eccc.weizmann.ac.il/eccc-reports/2003/TR03-047/).
 * N. J. Fine, H. S. Wilf. Uniqueness theorems for periodic functions. 1965.
 * P. Gopalan, S. Lovett, A. Shpilka. On the complexity of Boolean functions in different characteristics. 2010.
 * F. Green. A complex-number Fourier technique for lower bounds on the Mod-m degree. 2000.

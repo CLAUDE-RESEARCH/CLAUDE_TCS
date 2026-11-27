@@ -62,11 +62,15 @@ same holds with 3KD ≤ W, i.e. weak MOD_6 degree at least about n/(6K).
 Status. For representations with an accepting set, as above, the best
 known lower bound for OR is Ω(log n) (Tardos and Barrington 1998), against
 the upper bound O(√n) of Barrington, Beigel and Rudich; Lee (2015) notes
-that this gap has not moved for twenty years. I know of no
-superlogarithmic MOD_6-degree lower bound in this accepting-set sense for
-any explicit function. (Green 2000 proves linear bounds for MOD_q under a
-different, one-sided notion of weak representation.) TCA₂ would give a
-linear bound for majority; it may well be hard, or false. Theorem E of
+that this gap has not moved for twenty years. For general polynomials I
+know of no superlogarithmic MOD_6-degree lower bound in this
+accepting-set sense for any explicit function. For symmetric polynomials
+linear bounds are known: Bhatnagar, Gopalan and Lipton prove them for
+weak representations of MOD_r (r large) and of some threshold functions,
+via simultaneous communication protocols. (Green 2000 proves linear
+bounds for MOD_q under a different, one-sided notion of weak
+representation.) TCA₂ would give a linear bound for majority against
+all polynomials; it may well be hard, or false. Theorem E of
 Section 6 gives, unconditionally, the logarithmic order for majority.
 
 
@@ -314,7 +318,9 @@ F_3-degree ≤ μ, then m ≤ D + μ. Two cases:
    and TCA₂ holds for symmetric q when 2D = 3^t − 1 (D = 1, 4, 13, 40,
    …; the scans find m = 3D for D = 1, 4, 13). This is sharper than the
    bound 2^s + 3^t − 2 that the theorem of Fine and Wilf gives for the
-   two periods. Li and Sun prove the related bound
+   two periods. (For the application to thresholds the symmetric case
+   is not new: see the symmetric lower bounds of Bhatnagar, Gopalan and
+   Lipton cited in Section 2.) Li and Sun prove the related bound
    p·deg_p(f) + q·deg_q(f) > n for nonconstant symmetric f; see Sun et
    al. for sharper bounds of this kind.
 
@@ -347,6 +353,9 @@ REFERENCES
 D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean
   functions as polynomials modulo composite numbers. Comput. Complexity
   4, 1994.
+N. Bhatnagar, P. Gopalan, R. J. Lipton. Symmetric polynomials over Z_m
+  and simultaneous communication protocols. FOCS 2003; J. Comput.
+  System Sci. 72, 2006.
 C. Carlet. Boolean Functions for Cryptography and Coding Theory.
   Cambridge University Press, 2021 (Walsh spectra of quadratic
   functions).
