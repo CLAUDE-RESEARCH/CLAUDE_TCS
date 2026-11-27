@@ -367,6 +367,21 @@ fails for the nonclassical relaxation. A proof must use classicality, as Theorem
 Fermat's identity $h' = B^2$. Any argument that extends to nonclassical polynomials, as the
 Tardos--Barrington argument does, stops at the logarithmic order.
 
+\paragraph{Torus polynomials.} An XOR splitting is also a torus polynomial in the sense of
+Bhrushundi, Hosseini, Lovett and Rao~\cite{BHLR19}, who propose such approximations as a route to
+$\mathrm{ACC}^0$ lower bounds. With integer lifts $\tilde q, \tilde h$ of the multilinear polynomials
+of $q$ over $\F2$ and of $h$ over $\F3$, the real polynomial $P = \tilde q/2 + \tilde h/3$ has degree
+$\max(D,E)$, and $P(x) \bmod 1$ is $0$ or $5/6$ where $q(x) = h(x)$ and $1/2$ or $1/3$ at $1^m$;
+so $\bigl|P(x) - \AND_m(x)/2 \pmod 1\bigr| \le 1/6$ for all $x$. Lower bounds on the torus degree
+of $\AND$ at error $1/6$ would therefore bound $s(D,E)$, but none can be strong: Razborov's
+probabilistic polynomials for $\AND$~\cite{Raz87} (degree $\log_2(1/\delta)$, error $\delta$) and
+Lemma~2.5 of~\cite{BHLR19} give torus polynomials of degree $O(\log(1/\delta) \cdot \log(m/\delta))$
+that approximate $\AND_m$ within $3\delta$, so degree $O(\log m)$ at error $1/6$. The lower bound of
+Krishan and Vishwanathan~\cite[Theorem~1.3]{KV26}, $\Omega(\log(1/\varepsilon))$ at error
+$\varepsilon$, does not grow with $m$. So this relaxation, too, admits $m$ exponential in the degree,
+and arguments that only use the torus approximation cannot prove $\TCA$ or any bound $2^{o(D)}$ on
+$s(D, 2D)$.
+
 \paragraph{Derivative-closed classes.} The induction behind Theorem~E only needs the $\F3$-degree
 to stay small along $D$ derivative steps. So if $h$ lies in a class of Boolean functions that is
 closed under $h \mapsto h(x) \oplus h(x \oplus e_j)$ (a function no longer depending on $x_j$) and
@@ -446,7 +461,7 @@ with edge sizes $3, 5, 6, 8, 9, 12$ and the largest violating $T$ has $41$ verti
   with $n/(6K)$.)
 \item Is $s(D,E)$ bounded by a polynomial in $D + E$? The general bound known is
   $2^D (E - 2) + D + 2$. Any proof has to use classicality (Section~\ref{sec:uncond}, nonclassical
-  polynomials).
+  and torus polynomials).
 \item Is $s(D,E) - E$ bounded for each fixed $D$? It is for $D \le 2$ (Theorem~B) and for symmetric
   $Q$ with $D \le 22$ (excess $\le 4$), but Theorem~E only gives $s(D,E) \le 2^D (E - 2) + D + 2$,
   already slope $2$ in $E$ for $D = 3$.
@@ -465,6 +480,11 @@ D.~A. Mix~Barrington, R.~Beigel, S.~Rudich.
 N.~Bhatnagar, P.~Gopalan, R.~J. Lipton.
 \newblock Symmetric polynomials over $\mathbb{Z}_m$ and simultaneous communication protocols.
 \newblock FOCS 2003; \emph{J. Comput. System Sci.} 72, 2006.
+
+\bibitem[BHLR19]{BHLR19}
+A.~Bhrushundi, K.~Hosseini, S.~Lovett, S.~Rao.
+\newblock Torus polynomials: an algebraic approach to {ACC} lower bounds.
+\newblock ITCS 2019; arXiv:1804.08176.
 
 \bibitem[BL15]{BL15}
 A.~Bhowmick, S.~Lovett.
@@ -496,6 +516,11 @@ V.~Grolmusz.
 \newblock On the weak mod $m$ representation of Boolean functions.
 \newblock \emph{Chicago J. Theoret. Comput. Sci.}, 1995.
 
+\bibitem[KV26]{KV26}
+V.~Krishan, S.~Vishwanathan.
+\newblock Degree lower bounds for torus polynomials and {MAJORITY} vs {ACC}$^0$.
+\newblock ECCC TR24-074 (revised 2025); arXiv:2607.12346, 2026.
+
 \bibitem[Lee15]{Lee15}
 H.~Lee.
 \newblock Quadratic polynomials of small modulus cannot represent OR.
@@ -510,6 +535,12 @@ Q.~Li, X.~Sun.
 N.~Nisan, M.~Szegedy.
 \newblock On the degree of Boolean functions as real polynomials.
 \newblock \emph{Comput. Complexity} 4, 1994 (the addressing function).
+
+\bibitem[Raz87]{Raz87}
+A.~A. Razborov.
+\newblock Lower bounds on the size of bounded depth circuits over a complete basis with logical
+  addition.
+\newblock \emph{Mathematical Notes of the Academy of Sciences of the USSR} 41, 1987.
 
 \bibitem[SSWWXZ20]{SSWWXZ20}
 X.~Sun, Y.~Sun, J.~Wang, K.~Wu, Z.~Xia, Y.~Zheng.

@@ -58,7 +58,10 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
 * **Why classical methods are needed (paper):** if the F3 part may be [f ≠ 0] for a *nonclassical* polynomial f of degree D,
   the example f = (|x_1| + … + |x_m| − m)/3^k mod 1 used by Bhowmick and Lovett gives AND_m = 1 ⊕ [f ≠ 0] with
   m = 3^{(D+1)/2} − 1, so TCA₂ and every 2^{o(D)} bound fail for that relaxation; proofs must use classicality (Fermat over F3,
-  as in the derivative step), and Tardos–Barrington-type arguments stop at the logarithmic order.
+  as in the derivative step), and Tardos–Barrington-type arguments stop at the logarithmic order. Likewise, a splitting gives a
+  torus polynomial q̃/2 + h̃/3 of degree max(D, E) approximating AND_m/2 within 1/6 (Bhrushundi–Hosseini–Lovett–Rao), but AND_m
+  has such approximations of degree O(log m) (Razborov's probabilistic polynomials and their Lemma 2.5), and the known lower
+  bound Ω(log(1/ε)) of Krishan–Vishwanathan does not grow with m, so torus-degree arguments cannot prove TCA₂ either.
 * **Combinatorial form (paper, computer-checked):** s(D, E) is the largest m for which a hypergraph H on m vertices with edges of
   size ≤ D (the monomials of Q(1 − x), complemented if it is 1 at 0) has ec(H[T]) ≡ −(−1)^{|T|} (mod 3) for every vertex set T with |T| > E, where ec counts
   the sets of edges inside T whose union is T. Also: if Q has a nonzero period, Q(x ⊕ v) = Q(x), then m ≤ E + 1.
@@ -102,6 +105,8 @@ tectonic tca/tca-note.tex
 * A. Razborov, A. Sherstov. The sign-rank of AC⁰. SIAM J. Comput. 2010.
 * C. Shannon. The synthesis of two-terminal switching circuits. 1949.
 * D. A. Mix Barrington, R. Beigel, S. Rudich. Representing Boolean functions as polynomials modulo composite numbers. 1994.
+* A. Bhrushundi, K. Hosseini, S. Lovett, S. Rao. Torus polynomials: an algebraic approach to ACC lower bounds. ITCS 2019;
+  [arXiv:1804.08176](https://arxiv.org/abs/1804.08176).
 * A. Bhowmick, S. Lovett. Nonclassical polynomials as a barrier to polynomial lower bounds. CCC 2015;
   [arXiv:1412.4719](https://arxiv.org/abs/1412.4719).
 * C. Carlet. Boolean Functions for Cryptography and Coding Theory. Cambridge University Press, 2021.
@@ -111,8 +116,11 @@ tectonic tca/tca-note.tex
 * P. Gopalan, S. Lovett, A. Shpilka. On the complexity of Boolean functions in different characteristics. 2010.
 * F. Green. A complex-number Fourier technique for lower bounds on the Mod-m degree. 2000.
 * V. Grolmusz. On the weak mod m representation of Boolean functions. 1995.
+* V. Krishan, S. Vishwanathan. Degree lower bounds for torus polynomials and MAJORITY vs ACC⁰. ECCC TR24-074;
+  [arXiv:2607.12346](https://arxiv.org/abs/2607.12346).
 * H. Lee. Quadratic polynomials of small modulus cannot represent OR. [arXiv:1509.08896](https://arxiv.org/abs/1509.08896).
 * Q. Li, X. Sun. On the modulo degree complexity of Boolean functions. COCOON 2017.
 * N. Nisan, M. Szegedy. On the degree of Boolean functions as real polynomials. 1994.
+* A. A. Razborov. Lower bounds on the size of bounded depth circuits over a complete basis with logical addition. 1987.
 * X. Sun, Y. Sun, J. Wang, K. Wu, Z. Xia, Y. Zheng. On the degree of Boolean functions as polynomials over Z_m. ICALP 2020.
 * G. Tardos, D. A. Mix Barrington. A lower bound on the mod 6 degree of the OR function. 1998.
