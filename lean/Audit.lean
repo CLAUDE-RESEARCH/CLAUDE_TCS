@@ -4,6 +4,8 @@ import KtHardness.TCAFalse
 import KtHardness.TCAFacet
 import KtHardness.TCADeriv
 import KtHardness.TCAAffine
+import KtHardness.ButterflySeg
+import KtHardness.ButterflyBook
 #print axioms KtHardness.MCSP_sign_rank
 #print axioms KtHardness.MCSP_threshold_circuits
 #print axioms KtHardness.MCSP_thrMaj
@@ -22,3 +24,9 @@ import KtHardness.TCAAffine
 #print axioms TCADeriv.threshold_lb
 #print axioms TCADeriv.majority_lb
 #print axioms TCAAffine.affine_bound
+#print axioms ButterflySeg.main
+#print axioms ButterflySeg.pos_image
+#print axioms ButterflySeg.edge_mem_page
+#print axioms ButterflySeg.page_valid
+#print axioms ButterflySeg.no_small_segregator
+#print axioms ButterflySeg.quarter

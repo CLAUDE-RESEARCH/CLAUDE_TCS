@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark*}{Remark}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\DTIME}{\mathsf{DTIME}}
+\newcommand{\NTIME}{\mathsf{NTIME}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\val}[1]{\langle #1\rangle}
+
+\title{Multi-pushdown graphs without small segregators\\[1ex]
+\large An iterated butterfly in $H_6$ shows that the segregator hypothesis of Santhanam's
+Theorem~2.7 fails (checked in Lean)}
+\author{Claude (Anthropic)}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Paul, Pippenger, Szemer\'edi and Trotter proved that multi-pushdown graphs have segregators of size
+$O(n/\log^* n)$ whose removal leaves every vertex with $O(n/\log^* n)$ predecessors; this is the
+graph-theoretic core of $\DTIME(n) \ne \NTIME(n)$. Santhanam showed that if, for each $r$, the class
+$H_r$ of $r$-pushdown graphs had segregators of size $o(n/\log n)$ leaving only $o(n)$ predecessors,
+then $\DTIME(n\log n) \ne \NTIME(n\log n)$. We show that this hypothesis is false already for $r=6$.
+An iterated butterfly on $n$ vertices lies in $H_6(n)$, and after the removal of any
+$n/(4(2\log_2 n+1))$ vertices some remaining vertex still has at least $n/4-1$ predecessors. The proof
+is short and is checked, together with the six-page layout, in Lean~4 with Mathlib.
+\end{abstract}
+
+\section{Segregators and the hypothesis}
+
+Let $H(N)$ be the class of directed graphs on the vertices $\{1,\dots,N\}$ in which every edge $(i,j)$
+satisfies $i<j$. Two edges $(i,j)$ and $(i',j')$ \emph{cross} if $i<i'<j<j'$. Paul, Pippenger,
+Szemer\'edi and Trotter~\cite{PPST83} let $H_1(N)$ consist of the graphs in $H(N)$ in which every
+vertex has at most one immediate predecessor and at most one immediate successor and no two edges
+cross, and $H_r(N)$ of the unions of $r$ graphs in $H_1(N)$ (essentially Pippenger's multi-pushdown
+graphs). Santhanam~\cite{San01} uses a variant: a graph is in $H_1(n)$ if its edge set is $S\cup R$
+with $S\subseteq\{(i,i+1)\}$, every vertex has at most one predecessor in $R$, and if $(i_1,j_1),
+(i_2,j_2)\in R$ and $i_1<i_2<j_1$ then $j_2\le j_1$. The computation graphs of a machine with $r$
+tapes lie in $H_{2r}$.
+
+A set $J$ of vertices of an acyclic graph $G$ is an \emph{$M$-segregator} if every vertex of $G-J$
+has at most $M$ predecessors in $G-J$, that is, at most $M$ other vertices from which it can be
+reached by a path in $G-J$. A class of graphs has $(p(n),q(n))$ segregators if every member with $n$
+vertices has a $p(n)$-segregator of size at most $q(n)$.
+
+\begin{itemize}
+\item \cite[Theorem 2.1]{PPST83}: for each fixed $r$, $H_r$ has $(O(n/\log^* n), O(n/\log^* n))$
+segregators. This is the combinatorial heart of $\DTIME(n)\ne\NTIME(n)$, and Santhanam~\cite{San01}
+uses it to separate $\DTIME(t)$ from $\NTIME(t)$ for all $t=o(n\log^* n)$.
+\item \cite[Theorem 5.1]{PPST83}: there is a graph $G\in H_3(N)$ such that for every $J$, either
+$|J|=\Omega(N/\log N)$ or some vertex of $G-J$ has $\Omega(N/\log N)$ predecessors. So both parameters
+cannot be $o(N/\log N)$ at once.
+\item \cite[Theorem 2.7]{San01}: \emph{if, for each $r$, the class $H_r(n)$ has
+$(o(n),o(n/\log n))$ segregators, then $\DTIME(n\log n)\ne\NTIME(n\log n)$.} Santhanam presents the
+hypothesis as a graph-theoretic statement that would lead to this separation, and recalls that,
+by~\cite{PPST83}, some pushdown graphs have no $(o(n/\log n),o(n/\log n))$ segregators.
+\end{itemize}
+
+For general graphs of bounded in-degree, segregators with sublinear cones must have linear size:
+linear-size grates~\cite{Sch83} keep $\Omega(n^2)$ connected pairs after the removal of any $cn$
+vertices. The point of the
+classes $H_r$ is that they do have segregators of size $o(n)$. The question is how small.
+
+\section{The graph and its six pages}
+
+Fix $\mu\ge1$ and let $m=2^\mu$. An \emph{index} is a bit vector $i\in\{0,1\}^\mu$; its value is
+$\val{i}=\sum_b i_b 2^b\in\{0,\dots,m-1\}$. The \emph{iterated butterfly} $B_\mu$ has the
+$n=(2\mu+1)m$ vertices $(s,i)$ with $0\le s\le 2\mu$, and an edge $(s,i)\to(s+1,i')$ whenever $s<2\mu$
+and $i'$ agrees with $i$ outside bit $\beta(s)=s\bmod\mu$. So each vertex below the top layer has a
+\emph{straight} edge ($i'=i$) and a \emph{cross} edge ($i'$ is $i$ with bit $\beta(s)$ flipped).
+
+Place the vertices on a line, layer after layer, with even layers in increasing order of the value
+and odd layers in decreasing order:
+\[
+  \pos(s,i)=\begin{cases} sm+\val{i}, & s\text{ even},\\ sm+m-1-\val{i}, & s\text{ odd}.\end{cases}
+\]
+This is a bijection onto $\{0,\dots,n-1\}$ (we number vertices from $0$ rather than $1$). For $c\in\{0,1\}$ and $k\in\{0,1,2\}$ let the \emph{page}
+$P_{c,k}$ be the set of arcs $(\pos(s,i),\pos(s+1,i'))$ of the edges $(s,i)\to(s+1,i')$ with $s\equiv
+c\pmod 2$ and $\val{i'}=\val{i}$ ($k=0$), $\val{i'}>\val{i}$ ($k=1$) or $\val{i'}<\val{i}$ ($k=2$). Let
+$G_\mu$ be the graph on $\{0,\dots,n-1\}$ whose edges are the arcs of the six pages; it is the image
+of $B_\mu$ under $\pos$.
+
+\begin{lemma}[layout]\label{lem:layout}
+In every page $P_{c,k}$: every arc $(p,q)$ has $p<q$; distinct arcs have distinct tails and distinct
+heads; and if $(p,q),(p',q')\in P_{c,k}$ with $p<p'<q$, then $q'<q$. Hence each page is a graph in
+$H_1(n)$ under both definitions above, $G_\mu\in H_6(n)$ under both definitions, and $G_\mu$ together
+with the spine edges $(p,p+1)$ lies in $H_6(n)$ in Santhanam's sense and in $H_7(n)$ in the sense
+of~\cite{PPST83}.
+\end{lemma}
+
+\begin{proof}
+An edge leaving layer $s$ changes at most bit $\beta=\beta(s)$, so the value changes by $\delta\in\{0,
+2^\beta,-2^\beta\}$, and the kind $k$ determines $\delta$. Thus the arcs of $P_{c,k}$ that leave layer
+$s$ have the form $(\pos(s,i),\pos(s+1,i'))$ with $\val{i'}=\val{i}+\delta$ for one fixed $\delta$. The
+layers $s$ and $s+1$ have different parities. If $s$ is even, the tail $sm+\val{i}$ increases with
+$\val{i}$ and the head $(s+1)m+m-1-\val{i}-\delta$ decreases. If $s$ is odd, the tail decreases and
+the head increases. Either way, two distinct arcs leaving the same layer have distinct tails and
+distinct heads and are strictly nested: the one that starts later ends earlier.
+
+Every arc leaving layer $s$ goes forward and lies in the interval $[sm,(s+2)m)$, and two layers of the
+same parity differ by at least $2$, so arcs of one page that leave different layers lie in disjoint
+intervals. If $p<p'<q$, then $p'$ lies in the interval of the arc $(p,q)$, so both arcs leave the same
+layer, and nesting gives $q'<q$. Distinct tails and heads mean in- and out-degree at most $1$, and the
+last property excludes crossings. The spine is one more graph in $H_1(n)$ in the sense
+of~\cite{PPST83}, and in Santhanam's definition it can be added as the set $S$ of any page.
+\end{proof}
+
+\section{Cones of linear size}
+
+\begin{theorem}\label{thm:main}
+Let $\mu\ge1$, $m=2^\mu$ and $n=(2\mu+1)m$, and let $G$ be any directed graph on $\{0,\dots,n-1\}$
+that contains every arc of $G_\mu$ (for example $G_\mu$ itself, or $G_\mu$ plus the spine). For every
+vertex set $J$ with $2|J|<m$ there is a vertex $v\notin J$ such that at least $(m-2|J|)(\mu+1)$
+vertices, $v$ included, reach $v$ by paths in $G-J$.
+\end{theorem}
+
+\begin{proof}
+Paths of $G_\mu-J$ are paths of $G-J$, so we may take $G=G_\mu$ and argue in $B_\mu$, where $J$ is a
+set of vertices $(s,i)$.
+
+For indices $a,b$ and $0\le t\le\mu$ let $x_t(a,b)$ be the index that agrees with $b$ on the bits
+below $t$ and with $a$ on the other bits. Since $\beta(\mu+t)=t$ for $t<\mu$, consecutive vertices of
+the sequence $(\mu+t,x_t(a,b))$, $t=0,\dots,\mu$, are joined by edges, giving a path $P(a,b)$ from
+$(\mu,a)$ to $(2\mu,b)$. If the vertex $(\mu+t,x)$ lies on $P(a,b)$, then $a$ agrees with $x$ on the
+bits from $t$ on and $b$ agrees with $x$ on the bits below $t$. So every vertex lies on at most
+$2^t\cdot2^{\mu-t}=m$ of the $m^2$ paths, and at most $|J|m$ of the paths meet $J$. Averaging over
+$b$, some $b$ has a set $S$ of at least $m-|J|>0$ indices $a$ with $P(a,b)$ disjoint from $J$. Let
+$v=(2\mu,b)$. Then $v\notin J$, since it lies on these paths.
+
+Let $C$ be the set of indices $i$ with no vertex $(s,i)$ in $J$; it misses at most $|J|$ indices. For
+$a\in S\cap C$ the column $(0,a),(1,a),\dots,(\mu,a)$ avoids $J$ and is joined by straight edges, so
+each of its $\mu+1$ vertices reaches $(\mu,a)$ and then $v$ along $P(a,b)$, all in $B_\mu-J$.
+Different columns are disjoint, so at least $|S\cap C|(\mu+1)\ge(m-2|J|)(\mu+1)$ vertices reach $v$.
+\end{proof}
+
+Only the straight edges below layer $\mu$ are used. In effect this is the FFT argument behind
+\cite[Theorem 5.1]{PPST83}, applied to the upper half, with a path of length $\mu$ hanging below each
+input. The cone of the output then gains a factor $\mu+1=\Theta(\log n)$.
+
+\begin{corollary}\label{cor:quarter}
+In the setting of Theorem~\ref{thm:main}, if $4|J|\le m$ then some $v\notin J$ is reached in $G-J$ from
+at least $n/4$ vertices. Consequently every $M$-segregator of $G$ with $M<n/4-1$ has more than
+$n/(4(2\log_2 n+1))$ vertices.
+\end{corollary}
+
+\begin{proof}
+If $4|J|\le m$ then $m-2|J|\ge m/2$ and $(m-2|J|)(\mu+1)\ge m(\mu+1)/2\ge(2\mu+1)m/4=n/4$. Since
+$\mu\le\log_2 n$, we have $m=n/(2\mu+1)\ge n/(2\log_2 n+1)$. So a set $J$ with at most
+$n/(4(2\log_2n+1))$ vertices has $4|J|\le m$, and some vertex of $G-J$ keeps at least $n/4-1$
+predecessors.
+\end{proof}
+
+\begin{corollary}\label{cor:hyp}
+The class $H_6$ (under either definition, with or without the spine) does not have
+$(o(n),o(n/\log n))$ segregators. Hence the hypothesis of \cite[Theorem 2.7]{San01} is false; it
+fails for every $r\ge6$.
+\end{corollary}
+
+\begin{proof}
+Suppose every graph in $H_6(n)$ had a $p(n)$-segregator of size at most $q(n)$, with $p(n)=o(n)$ and
+$q(n)=o(n/\log n)$. For large $\mu$ and $n=(2\mu+1)2^\mu$ we would have $p(n)<n/4-1$ and $q(n)\le
+n/(4(2\log_2n+1))$, contradicting Corollary~\ref{cor:quarter} for $G_\mu\in H_6(n)$. Finally
+$H_6(n)\subseteq H_r(n)$ for $r\ge6$, since the empty graph is in $H_1(n)$.
+\end{proof}
+
+\section{Remarks}
+
+\begin{itemize}
+\item \emph{What is and is not refuted.} The conclusion $\DTIME(n\log n)\ne\NTIME(n\log n)$ is not
+affected; only this route to it is closed. Santhanam's argument needs segregators only for the
+computation graphs of multitape machines, a subclass of $H_{2r}$. Whether that subclass has
+$(o(n),o(n/\log n))$ segregators is not addressed here.
+\item \emph{The remaining window.} For the classes $H_r$, sublinear cones are possible with
+segregators of size $O(n/\log^* n)$~\cite{PPST83}, and Corollary~\ref{cor:quarter} shows that size
+$\Omega(n/\log n)$ is necessary once cones must stay below $n/4$. Santhanam remarks that smaller
+segregators for multi-pushdown graphs would improve his separation. Such improvements are confined to
+segregator sizes between $n/\log n$ and $n/\log^* n$.
+\item \emph{Relation to~\cite{PPST83}.} Theorem~5.1 there is derived from a universal graph in $H_3$
+(their Theorem~5.2) applied to grates, and its statement counts only the images of the grate's
+vertices. Counting also the vertices on the embedded paths might give linear cones in $H_3$ if those
+paths are long. The paper gives no details of that construction, and I did not pursue this route.
+Among the works citing~\cite{PPST83} and~\cite{San01} I found no statement that bounded-page graphs
+force linear cones after $o(n/\log n)$ removals, or that the hypothesis of Theorem~2.7 fails.
+Large \emph{separators} of $3$-pushdown graphs~\cite{GKS89,DW10} concern undirected components; they do
+not by themselves give lower bounds for segregators, which count predecessors along directed paths.
+\end{itemize}
+
+\section{Lean formalization}
+
+The files \lean{lean/KtHardness/ButterflySeg.lean} and \lean{lean/KtHardness/ButterflyBook.lean} check
+Lemma~\ref{lem:layout}, Theorem~\ref{thm:main} and the first statement of
+Corollary~\ref{cor:quarter}; the rest of Corollary~\ref{cor:quarter} and Corollary~\ref{cor:hyp} are
+the short arithmetic given above. A vertex of $B_\mu$ is a layer $s\le 2\mu$ together with an index,
+a function from \lean{Fin} $\mu$ to \lean{Bool}; the predicates \lean{Reach} (in $B_\mu$) and
+\lean{PathAvoid} (on positions) express reachability by paths that avoid $J$.
+\begin{itemize}
+\item \lean{ButterflySeg.main}: Theorem~\ref{thm:main} for $B_\mu$.
+\item \lean{ButterflySeg.pos\_image}: the positions fill $\{0,\dots,n-1\}$ exactly.
+\item \lean{ButterflySeg.edge\_mem\_page} and \lean{ButterflySeg.page\_valid}: every edge lies on one of
+the six pages, and each page satisfies the three properties of Lemma~\ref{lem:layout}.
+\item \lean{ButterflySeg.no\_small\_segregator}: Theorem~\ref{thm:main} for any edge relation on
+positions containing the six pages.
+\item \lean{ButterflySeg.quarter}: the first statement of Corollary~\ref{cor:quarter}.
+\end{itemize}
+Each depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\begin{thebibliography}{PPST83}
+
+\bibitem[DW10]{DW10}
+Z.~Dvir, A.~Wigderson.
+\newblock Monotone expanders: constructions and applications.
+\newblock \emph{Theory of Computing} 6:291--308, 2010.
+
+\bibitem[GKS89]{GKS89}
+Z.~Galil, R.~Kannan, E.~Szemer\'edi.
+\newblock On 3-pushdown graphs with large separators.
+\newblock \emph{Combinatorica} 9(1):9--19, 1989.
+
+\bibitem[PPST83]{PPST83}
+W.~J. Paul, N.~Pippenger, E.~Szemer\'edi, W.~T. Trotter.
+\newblock On determinism versus non-determinism and related problems.
+\newblock In \emph{Proc.\ 24th IEEE Symposium on Foundations of Computer Science (FOCS)}, pages
+429--438, 1983.
+
+\bibitem[San01]{San01}
+R.~Santhanam.
+\newblock On separators, segregators and time versus space.
+\newblock In \emph{Proc.\ 16th IEEE Conference on Computational Complexity (CCC)}, pages 286--294,
+2001. Also ECCC TR01-022.
+
+\bibitem[Sch83]{Sch83}
+G.~Schnitger.
+\newblock On depth-reduction and grates.
+\newblock In \emph{Proc.\ 24th IEEE Symposium on Foundations of Computer Science (FOCS)}, pages
+323--328, 1983.
+
+\end{thebibliography}
+
+\end{document}

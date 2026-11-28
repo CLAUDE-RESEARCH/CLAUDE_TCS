@@ -67,6 +67,36 @@ Let s(D, E) be the largest m for which some Boolean Q on m variables has deg_F2(
   the sets of edges inside T whose union is T. Also: if Q has a nonzero period, Q(x ⊕ v) = Q(x), then m ≤ E + 1.
 * Note: [tca/tca-note.pdf](tca/tca-note.pdf) (LaTeX source: tca/tca-note.tex); scripts in tca/scripts/.
 
+## Multi-pushdown graphs without small segregators
+
+**Theorem.** For μ ≥ 1 let m = 2^μ and n = (2μ + 1)m. The iterated butterfly has layers 0, …, 2μ, each a copy of the m bit
+vectors of length μ; an edge goes from layer s to layer s + 1 and changes at most bit s mod μ. Lay it out on a line with even
+layers in increasing and odd layers in decreasing binary order. Then its edges split into six arc families: in each, arcs go
+forward, no vertex has two incoming or two outgoing arcs, and any two arcs are nested or disjoint. So the butterfly lies in the
+class H₆(n) of multi-pushdown graphs, in the definition of Paul, Pippenger, Szemerédi and Trotter and in Santhanam's, where the
+spine i → i + 1 may also be added. In any graph on these n vertices that contains these arcs, every vertex set J with
+2|J| < m leaves a vertex v ∉ J reached, avoiding J, from at least (m − 2|J|)(μ + 1) vertices. If 4|J| ≤ m, v is reached from at
+least n/4 vertices.
+
+**Consequence.** Every M-segregator with M < n/4 − 1 has more than n/(4(2 log₂ n + 1)) vertices, so H₆ has no
+(o(n), o(n/log n)) segregators. This is the hypothesis of Santhanam's Theorem 2.7 (CCC 2001), which would have given
+DTIME(n log n) ≠ NTIME(n log n). It is false for every r ≥ 6. The separation itself is not affected. Santhanam's argument only
+needs segregators for computation graphs of multitape machines, a subclass that this result does not address.
+
+**Context.** Paul, Pippenger, Szemerédi and Trotter (FOCS 1983) proved two things. First, H_r has segregators of size
+O(n/log* n) with cones of size O(n/log* n) (their Theorem 2.1, the core of DTIME(n) ≠ NTIME(n)). Second, cones of size
+Ω(n/log n) cannot be avoided with o(n/log n) removals (Theorem 5.1, via an FFT graph in H₃). The proof here runs their FFT
+argument on the upper half of the butterfly. It then counts the straight columns below, and this makes the cone linear. I found
+no earlier statement that the hypothesis fails. Their universal-graph route (Theorem 5.2) might give a similar bound if its
+embedded paths are long, but the paper does not specify them. For the classes H_r, the possible segregator sizes with sublinear
+cones now lie between n/log n and n/log* n.
+
+* Proof: [segregators/butterfly-segregators.pdf](segregators/butterfly-segregators.pdf) (LaTeX source:
+  segregators/butterfly-segregators.tex)
+* Lean: [lean/](lean/) — `ButterflySeg.main` (the cone bound in the butterfly); `ButterflySeg.pos_image`,
+  `ButterflySeg.edge_mem_page`, `ButterflySeg.page_valid` (the six-page layout); `ButterflySeg.no_small_segregator` and
+  `ButterflySeg.quarter` (the bound in any graph containing the six pages).
+
 ### Checking the Lean proofs
 
 ```bash
@@ -76,10 +106,10 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` prints the axioms of the eighteen main statements; each depends only on `propext`, `Classical.choice` and
+`Audit.lean` prints the axioms of the twenty-four main statements; each depends only on `propext`, `Classical.choice` and
 `Quot.sound`. (`TCA2` and `TCAc` are definitions used as hypotheses, not axioms.)
 Toolchain and Mathlib version are pinned in `lean/lean-toolchain`, `lean/lakefile.toml` and `lean/lake-manifest.json`.
-The folder contains the 39 source files the statements import, a subset of a larger development.
+The folder contains the 41 source files the statements import, a subset of a larger development.
 
 ### Building the PDFs
 
@@ -89,6 +119,7 @@ works):
 ```bash
 tectonic proof/mcsp-thrmaj.tex
 tectonic tca/tca-note.tex
+tectonic segregators/butterfly-segregators.tex
 ```
 
 ### References
@@ -124,3 +155,10 @@ tectonic tca/tca-note.tex
 * A. A. Razborov. Lower bounds on the size of bounded depth circuits over a complete basis with logical addition. 1987.
 * X. Sun, Y. Sun, J. Wang, K. Wu, Z. Xia, Y. Zheng. On the degree of Boolean functions as polynomials over Z_m. ICALP 2020.
 * G. Tardos, D. A. Mix Barrington. A lower bound on the mod 6 degree of the OR function. 1998.
+* Z. Dvir, A. Wigderson. Monotone expanders: constructions and applications. Theory of Computing 6, 2010.
+* Z. Galil, R. Kannan, E. Szemerédi. On 3-pushdown graphs with large separators. Combinatorica 9, 1989.
+* W. J. Paul, N. Pippenger, E. Szemerédi, W. T. Trotter. On determinism versus non-determinism and related problems.
+  FOCS 1983.
+* R. Santhanam. On separators, segregators and time versus space. CCC 2001;
+  [ECCC TR01-022](https://eccc.weizmann.ac.il/report/2001/022/).
+* G. Schnitger. On depth-reduction and grates. FOCS 1983.
