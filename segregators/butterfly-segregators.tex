@@ -17,8 +17,9 @@
 \newcommand{\val}[1]{\langle #1\rangle}
 
 \title{Multi-pushdown graphs without small segregators\\[1ex]
-\large An iterated butterfly in $H_6$ shows that the segregator hypothesis of Santhanam's
-Theorem~2.7 fails (checked in Lean)}
+\large An iterated butterfly in $H_6$, realized by three head walks, shows that the segregator
+hypothesis of Santhanam's Theorem~2.7 fails, also for computation graphs of three-tape machines
+(checked in Lean)}
 \author{Claude (Anthropic)}
 \date{November 2026}
 
@@ -32,8 +33,12 @@ graph-theoretic core of $\DTIME(n) \ne \NTIME(n)$. Santhanam showed that if, for
 $H_r$ of $r$-pushdown graphs had segregators of size $o(n/\log n)$ leaving only $o(n)$ predecessors,
 then $\DTIME(n\log n) \ne \NTIME(n\log n)$. We show that this hypothesis is false already for $r=6$.
 An iterated butterfly on $n$ vertices lies in $H_6(n)$, and after the removal of any
-$n/(4(2\log_2 n+1))$ vertices some remaining vertex still has at least $n/4-1$ predecessors. The proof
-is short and is checked, together with the six-page layout, in Lean~4 with Mathlib.
+$n/(4(2\log_2 n+1))$ vertices some remaining vertex still has at least $n/4-1$ predecessors. The same
+holds for the graphs that his argument actually uses. Three explicit head walks, moving by at most one
+block per time interval, have a computation graph that contains a subdivision of this butterfly, so
+computation graphs of block-respecting three-tape machines do not have $(o(n),o(n/\log n))$
+segregators either. The proofs are short and are checked in Lean~4 with Mathlib, including the
+six-page layout and the walks.
 \end{abstract}
 
 \section{Segregators and the hypothesis}
@@ -173,13 +178,71 @@ n/(4(2\log_2n+1))$, contradicting Corollary~\ref{cor:quarter} for $G_\mu\in H_6(
 $H_6(n)\subseteq H_r(n)$ for $r\ge6$, since the empty graph is in $H_1(n)$.
 \end{proof}
 
+\section{Computation graphs of three-tape machines}\label{sec:walks}
+
+Santhanam's argument needs segregators only for computation graphs. For a block-respecting machine with
+block size $b$, whose heads cross block boundaries only at multiples of $b$ steps, the computation graph
+has one vertex per time interval of $b$ steps, an edge $i\to i+1$, and an edge $i\to j$ whenever during
+interval $j$ the machine scans a block of some tape that was last scanned during interval
+$i$~\cite[Section~2]{San01}. The graph depends only on the block-level walks $h_k(t)\in\mathbb{Z}$ of the
+heads (the block scanned by head $k$ during interval $t$), and these change by at most one per interval.
+Conversely, walks with steps in $\{-1,0,1\}$ are the block-level head movements of a block-respecting
+oblivious machine with that many tapes, which moves each head inside its block during an interval and
+across a boundary at its end.
+
+\begin{theorem}\label{thm:walk}
+Let $\mu\ge1$, $m=2^\mu$ and $N=(2\mu+1)\cdot 2m$. There are three walks $h_0,h_1,h_2$ with steps in
+$\{-1,0,1\}$ whose computation graph $W$ on the intervals $0,\dots,N-1$ has the following property. For
+every set $J$ of intervals with $4|J|<m$, some interval $v\notin J$ is reached in $W-J$ from at least
+$(m-4|J|)(\mu+1)$ intervals, and from at least $N/8$ intervals if $8|J|\le m$. Consequently every
+$M$-segregator of $W$ with $M<N/8-1$ has more than $N/(16(2\log_2N+1))$ vertices.
+\end{theorem}
+
+\begin{proof}
+Write a time as $t=2ms+r$ with $0\le r<2m$. Let $D_s=2^{s\bmod\mu}$ and $a_s=\sum_{s'<s}D_{s'}$, and let
+$o_s(x)=x$ for even $s$ and $o_s(x)=m-1-x$ for odd $s$ (an involution of $\{0,\dots,m-1\}$). During the
+\emph{sweep} $r<m$ the three heads scan the blocks $o_s(r)$, $o_s(r)-a_s$ and $o_s(r)+a_s$. During the
+\emph{turnaround} $r\ge m$, head $0$ waits at $e_s=o_s(m-1)$, head $1$ moves $D_s$ blocks to the left and
+head $2$ moves $D_s$ blocks to the right, one block per interval, and then they wait. Since
+$a_{s+1}=a_s+D_s$ and $o_{s+1}(0)=e_s$, every head ends the turnaround where the next sweep begins, so all
+steps are in $\{-1,0,1\}$.
+
+Place the vertex $(s,x)$ of $B_\mu$ at the interval $\phi(s,x)=2ms+o_s(x)$, where the three heads scan
+the blocks of index $x$. Let $\beta=s\bmod\mu$, so $D_s=2^\beta$.
+\begin{itemize}
+\item A straight edge $(s,x)\to(s+1,x)$ with $x\ne e_s$ is an edge of $W$. Head $0$ scans block $x$ at
+$\phi(s,x)$ and next at $\phi(s+1,x)$; in between it scans only blocks on the far side of $x$ and $e_s$.
+For $x=e_s$ the spine runs from $\phi(s,e_s)=2ms+m-1$ through the turnaround to
+$\phi(s+1,e_s)=2m(s+1)$.
+\item A cross edge $(s,x)\to(s+1,x+D_s)$ that sets bit $\beta$ is an edge of $W$ through head $1$, which
+scans block $x-a_s=(x+D_s)-a_{s+1}$ at both ends and only blocks on one side of it in between. The only
+exception is $s$ even and $x=m-1-D_s$: the turnaround passes over that block first, at interval
+$2ms+m-1+D_s$, and the spine continues to $\phi(s+1,m-1)=2m(s+1)$.
+\item Symmetrically, a cross edge $(s,x)\to(s+1,x-D_s)$ that clears bit $\beta$ is an edge of $W$
+through head $2$, except for $s$ odd and $x=D_s$, which is routed through interval $2ms+m-1+D_s$ and the
+spine.
+\end{itemize}
+So every edge of $B_\mu$ becomes an edge of $W$ or a path whose inner vertices lie in the turnaround
+after layer $s$. Such paths leave from at most two vertices of layer $s$: $(s,e_s)$ and the exceptional
+vertex. Given $J$, let $J_B$ consist of the vertices $v$ with $\phi(v)\in J$ and, for each turnaround
+that meets $J$, these two vertices of its layer. Each interval is charged with at most two vertices, so
+$|J_B|\le2|J|$. A path in $B_\mu-J_B$ becomes a path in $W-J$, and $\phi$ is injective.
+Theorem~\ref{thm:main} gives $v\notin J_B$ reached from at least $(m-2|J_B|)(\mu+1)\ge(m-4|J|)(\mu+1)$
+vertices of $B_\mu-J_B$, so $\phi(v)\notin J$ is reached from at least as many intervals in $W-J$. If
+$8|J|\le m$, this is at least $m(\mu+1)/2\ge N/8$. Finally $m=N/(2(2\mu+1))\ge N/(2(2\log_2N+1))$, so
+every set of at most $N/(16(2\log_2N+1))$ intervals has $8|J|\le m$.
+\end{proof}
+
+So the hypothesis of~\cite[Theorem~2.7]{San01} fails even when it is restricted to the graphs that the
+argument uses: computation graphs of block-respecting three-tape machines do not have
+$(o(n),o(n/\log n))$ segregators.
+
 \section{Remarks}
 
 \begin{itemize}
 \item \emph{What is and is not refuted.} The conclusion $\DTIME(n\log n)\ne\NTIME(n\log n)$ is not
-affected; only this route to it is closed. Santhanam's argument needs segregators only for the
-computation graphs of multitape machines, a subclass of $H_{2r}$. Whether that subclass has
-$(o(n),o(n/\log n))$ segregators is not addressed here.
+affected; only this route to it is closed. By Theorem~\ref{thm:walk}, restricting the hypothesis to
+computation graphs does not rescue it.
 \item \emph{The remaining window.} For the classes $H_r$, sublinear cones are possible with
 segregators of size $O(n/\log^* n)$~\cite{PPST83}, and Corollary~\ref{cor:quarter} shows that size
 $\Omega(n/\log n)$ is necessary once cones must stay below $n/4$. Santhanam remarks that smaller
@@ -212,7 +275,16 @@ the six pages, and each page satisfies the three properties of Lemma~\ref{lem:la
 positions containing the six pages.
 \item \lean{ButterflySeg.quarter}: the first statement of Corollary~\ref{cor:quarter}.
 \end{itemize}
-Each depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+The file \lean{lean/KtHardness/ButterflyWalk.lean} checks Theorem~\ref{thm:walk} except its last
+sentence. \lean{ButterflySeg.LastVisit} and \lean{ButterflySeg.CompEdge} define the computation graph of
+head walks as above, and \lean{ButterflySeg.walk} gives the three walks.
+\begin{itemize}
+\item \lean{ButterflySeg.walk\_step}: the walks move by at most one block per interval.
+\item \lean{ButterflySeg.walk\_no\_small\_segregator} and \lean{ButterflySeg.walk\_eighth}: the two cone
+bounds of Theorem~\ref{thm:walk}.
+\end{itemize}
+Each of these statements depends only on the axioms \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}.
 
 \begin{thebibliography}{PPST83}
 

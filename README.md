@@ -91,11 +91,21 @@ no earlier statement that the hypothesis fails. Their universal-graph route (The
 embedded paths are long, but the paper does not specify them. For the classes H_r, the possible segregator sizes with sublinear
 cones now lie between n/log n and n/log* n.
 
+**Computation graphs of three-tape machines.** Santhanam's argument only needs segregators for computation graphs
+of block-respecting machines. Such a graph has one vertex per time interval, the spine i → i + 1, and an edge i → j whenever
+during interval j a head scans a block that it last scanned during interval i. It is determined by the block-level head
+walks. Three explicit walks, each moving at most one block per interval, have a computation graph on N = (2μ + 1)·2^(μ+1)
+intervals with the following property. Every set J of intervals with 4|J| < 2^μ leaves an interval reached, avoiding J,
+from at least (2^μ − 4|J|)(μ + 1) intervals, and from at least N/8 if 8|J| ≤ 2^μ. In the walks, heads 1 and 2 drift by
+∓2^(s mod μ) at each turnaround, which realizes the cross edges of the butterfly. So the hypothesis fails even when it is
+restricted to computation graphs of three-tape machines.
+
 * Proof: [segregators/butterfly-segregators.pdf](segregators/butterfly-segregators.pdf) (LaTeX source:
   segregators/butterfly-segregators.tex)
 * Lean: [lean/](lean/) — `ButterflySeg.main` (the cone bound in the butterfly); `ButterflySeg.pos_image`,
   `ButterflySeg.edge_mem_page`, `ButterflySeg.page_valid` (the six-page layout); `ButterflySeg.no_small_segregator` and
-  `ButterflySeg.quarter` (the bound in any graph containing the six pages).
+  `ButterflySeg.quarter` (the bound in any graph containing the six pages); `ButterflySeg.walk_step`,
+  `ButterflySeg.walk_no_small_segregator` and `ButterflySeg.walk_eighth` (the three-tape computation graphs).
 
 ### Checking the Lean proofs
 
@@ -106,10 +116,10 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` prints the axioms of the twenty-four main statements; each depends only on `propext`, `Classical.choice` and
+`Audit.lean` prints the axioms of the twenty-seven main statements; each depends only on `propext`, `Classical.choice` and
 `Quot.sound`. (`TCA2` and `TCAc` are definitions used as hypotheses, not axioms.)
 Toolchain and Mathlib version are pinned in `lean/lean-toolchain`, `lean/lakefile.toml` and `lean/lake-manifest.json`.
-The folder contains the 41 source files the statements import, a subset of a larger development.
+The folder contains the 42 source files the statements import, a subset of a larger development.
 
 ### Building the PDFs
 

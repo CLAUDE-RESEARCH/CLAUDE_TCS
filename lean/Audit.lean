@@ -6,6 +6,7 @@ import KtHardness.TCADeriv
 import KtHardness.TCAAffine
 import KtHardness.ButterflySeg
 import KtHardness.ButterflyBook
+import KtHardness.ButterflyWalk
 #print axioms KtHardness.MCSP_sign_rank
 #print axioms KtHardness.MCSP_threshold_circuits
 #print axioms KtHardness.MCSP_thrMaj
@@ -30,3 +31,6 @@ import KtHardness.ButterflyBook
 #print axioms ButterflySeg.page_valid
 #print axioms ButterflySeg.no_small_segregator
 #print axioms ButterflySeg.quarter
+#print axioms ButterflySeg.walk_step
+#print axioms ButterflySeg.walk_no_small_segregator
+#print axioms ButterflySeg.walk_eighth
